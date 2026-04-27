@@ -1,0 +1,203 @@
+/* News Tiles Block - Section heading */
+.news-tiles-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+/* Style the section heading above the block */
+.news-tiles-wrapper ~ h2,
+.section > div > h2 {
+  font-size: 30px;
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+
+.news-tiles {
+  --tiles-gap: 0;
+  --tiles-text: rgb(30, 30, 30);
+  --tiles-date-color: #666;
+  --tiles-cta-color: rgb(0, 82, 147);
+  --tiles-border: 1px solid #ccc;
+
+  color: var(--tiles-text);
+}
+
+/* Featured tile (first row) */
+.news-tiles > div:first-child {
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+}
+
+.news-tiles > div:first-child > div:first-child {
+  position: absolute;
+  inset: 0;
+}
+
+.news-tiles > div:first-child > div:first-child p {
+  margin: 0;
+  height: 100%;
+}
+
+.news-tiles > div:first-child > div:first-child picture {
+  display: block;
+  height: 100%;
+}
+
+.news-tiles > div:first-child > div:first-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Featured text overlay */
+.news-tiles > div:first-child > div:last-child {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 300px;
+  padding: 24px 30px;
+  color: #fff;
+  background: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.65) 100%);
+}
+
+.news-tiles > div:first-child h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fff;
+  margin: 0 0 4px;
+}
+
+.news-tiles > div:first-child p {
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 3px;
+}
+
+.news-tiles > div:first-child .date {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+main .news-tiles > div:first-child a:any-link {
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: none;
+  font-size: 12px;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+main .news-tiles > div:first-child a:any-link:hover {
+  text-decoration: underline;
+}
+
+main .news-tiles > div:first-child a.button:any-link {
+  color: rgba(255, 255, 255, 0.95);
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-size: 12px;
+}
+
+/* Article tiles (rows 2+) */
+.news-tiles > div:not(:first-child) {
+  border-bottom: var(--tiles-border);
+  padding: 24px 20px;
+}
+
+.news-tiles > div:not(:first-child) h3 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 4px;
+  color: var(--tiles-text);
+}
+
+.news-tiles > div:not(:first-child) p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 4px;
+  color: var(--tiles-text);
+}
+
+.news-tiles > div:not(:first-child) .date {
+  font-size: 14px;
+  color: var(--tiles-date-color);
+}
+
+main .news-tiles > div:not(:first-child) a:any-link {
+  color: var(--tiles-cta-color);
+  text-decoration: none;
+  font-size: 14px;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+main .news-tiles > div:not(:first-child) a:any-link:hover {
+  text-decoration: underline;
+}
+
+/* Button container reset */
+main .news-tiles .button-container {
+  display: inline;
+}
+
+main .news-tiles a.button:any-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+  font-weight: inherit;
+  text-decoration: none;
+  white-space: normal;
+}
+
+/* Desktop: two-column layout */
+@media (width >= 900px) {
+  .news-tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: var(--tiles-gap);
+  }
+
+  .news-tiles > div:first-child {
+    grid-row: 1 / 3;
+    min-height: 570px;
+  }
+
+  .news-tiles > div:first-child > div:last-child {
+    min-height: 570px;
+  }
+
+  .news-tiles > div:first-child h3 {
+    font-size: 21px;
+    font-weight: 400;
+  }
+
+  .news-tiles > div:not(:first-child) {
+    padding: 45px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .news-tiles > div:not(:first-child):nth-child(2) {
+    border-bottom: var(--tiles-border);
+  }
+
+  .news-tiles > div:not(:first-child):last-child {
+    border-bottom: var(--tiles-border);
+  }
+
+  .news-tiles > div:not(:first-child) h3 {
+    font-size: 21px;
+    font-weight: 400;
+  }
+}

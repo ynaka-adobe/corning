@@ -1,0 +1,31 @@
+.statement {
+  --statement-text-color: var(--text-color, #1e1e1e);
+  --statement-font-size: 33px;
+  --statement-line-height: 1.2;
+  --statement-letter-spacing: -0.3px;
+  --statement-padding: 20px 0 30px;
+
+  padding: var(--statement-padding);
+  text-align: center;
+}
+
+.statement p {
+  color: var(--statement-text-color);
+  font-family: "theSansItalic", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: var(--statement-font-size);
+  line-height: var(--statement-line-height);
+  letter-spacing: var(--statement-letter-spacing);
+  font-weight: 400;
+  margin: 0;
+  max-width: 1170px;
+  margin-inline: auto;
+  padding: 0 15px;
+}
+
+@media (width < 900px) {
+  .statement {
+    --statement-font-size: 22px;
+    --statement-padding: 24px 0;
+  }
+}

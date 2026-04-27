@@ -1,0 +1,196 @@
+/* Banner carousel — full-width hero slider */
+.banner-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Remove section margin for banner */
+main > .section:has(.banner-wrapper) {
+  margin: 0;
+}
+
+.banner-wrapper .banner {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+/* Slide track */
+.banner .banner-track {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+/* Each slide */
+.banner .banner-slide {
+  position: relative;
+  min-width: 100%;
+  flex-shrink: 0;
+}
+
+/* Slide image */
+.banner .banner-slide picture {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.banner .banner-slide picture img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  min-height: 300px;
+  max-height: 590px;
+}
+
+/* Text overlay */
+.banner .banner-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  padding: 30px;
+  max-width: 90%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (width >= 900px) {
+  .banner .banner-overlay {
+    left: 15px;
+    top: auto;
+    bottom: 0;
+    max-width: 468px;
+    min-height: 66%;
+  }
+
+  .banner .banner-slide picture img {
+    min-height: 400px;
+  }
+}
+
+.banner .banner-overlay h2 {
+  font-family: var(--heading-font-family);
+  font-size: 28px;
+  font-weight: 400;
+  color: #fff;
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+
+@media (width >= 900px) {
+  .banner .banner-overlay h2 {
+    font-size: 36px;
+  }
+}
+
+.banner .banner-overlay p {
+  font-size: 16px;
+  color: #fff;
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+
+@media (width >= 900px) {
+  .banner .banner-overlay p {
+    font-size: 18px;
+  }
+}
+
+/* CTA button */
+main .banner .banner-overlay .button-wrapper {
+  display: block;
+  margin: 16px 0 0;
+}
+
+main .banner .banner-overlay a.button:any-link,
+main .banner .banner-overlay a:any-link {
+  display: inline-block;
+  background: rgba(0, 82, 147, 0.7);
+  border: 1px solid rgb(0, 82, 147);
+  color: #fff;
+  padding: 10px 21px;
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: none;
+  text-align: center;
+  transition: background-color 0.2s;
+}
+
+main .banner .banner-overlay a.button:hover,
+main .banner .banner-overlay a:hover {
+  background: rgba(0, 82, 147, 0.9);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Carousel navigation dots */
+.banner .banner-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 0;
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.banner .banner-dots button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.banner .banner-dots button.active {
+  background: #fff;
+}
+
+/* Arrow nav */
+.banner .banner-arrows {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.banner .banner-arrows button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  border: none;
+  padding: 16px 12px;
+  cursor: pointer;
+  font-size: 20px;
+  pointer-events: all;
+  transition: background 0.2s;
+}
+
+.banner .banner-arrows button:hover {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.banner .banner-arrows .banner-prev {
+  left: 0;
+}
+
+.banner .banner-arrows .banner-next {
+  right: 0;
+}

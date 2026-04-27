@@ -1,0 +1,154 @@
+/* Visual Carousel — product card carousel */
+.visual-carousel-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.visual-carousel {
+  --carousel-bg: #ffffff;
+  --carousel-text: #1e1e1e;
+  --carousel-card-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+  --carousel-card-border: 1px solid rgba(0, 0, 0, 0.12);
+  --carousel-gap: 16px;
+  --carousel-card-width: 250px;
+  --carousel-link-color: rgb(42, 100, 150);
+
+  position: relative;
+  overflow: hidden;
+  padding: 0 48px;
+  background: var(--carousel-bg);
+  color: var(--carousel-text);
+}
+
+/* Track — horizontal scrolling container */
+.visual-carousel .carousel-track {
+  display: flex;
+  gap: var(--carousel-gap);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  padding: 8px 0;
+}
+
+.visual-carousel .carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cards */
+.visual-carousel .carousel-card {
+  flex: 0 0 var(--carousel-card-width);
+  scroll-snap-align: start;
+  border: var(--carousel-card-border);
+  box-shadow: var(--carousel-card-shadow);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.visual-carousel .carousel-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.visual-carousel .carousel-card .card-text {
+  padding: 20px 12px 32px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.visual-carousel .carousel-card h3 {
+  font-family: var(--heading-font-family, Arial, Helvetica, sans-serif);
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  line-height: 1.3;
+  color: var(--carousel-text);
+}
+
+.visual-carousel .carousel-card p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0 0 6px;
+  color: var(--carousel-text);
+}
+
+.visual-carousel .carousel-card .card-link {
+  margin-top: auto;
+  font-size: 12px;
+  padding-top: 4px;
+}
+
+.visual-carousel .carousel-card .card-link a {
+  color: var(--carousel-link-color);
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.visual-carousel .carousel-card .card-link a::after {
+  content: " ›";
+}
+
+.visual-carousel .carousel-card .card-link a:hover {
+  text-decoration: underline;
+}
+
+/* Nav buttons */
+.visual-carousel .carousel-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  font-size: 18px;
+  color: #333;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.visual-carousel .carousel-nav:hover {
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.visual-carousel .carousel-nav.prev {
+  left: 8px;
+}
+
+.visual-carousel .carousel-nav.next {
+  right: 8px;
+}
+
+/* Section-level eyebrow styling */
+.visual-carousel-wrapper ~ p strong,
+.section > div > p:first-child strong {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #666;
+  font-weight: 600;
+}
+
+@media (width >= 900px) {
+  .visual-carousel {
+    --carousel-card-width: 260px;
+    padding: 0 48px;
+  }
+}
+
+@media (width >= 1200px) {
+  .visual-carousel {
+    --carousel-card-width: 270px;
+  }
+}
