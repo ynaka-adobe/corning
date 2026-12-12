@@ -1,0 +1,272 @@
+/* columns-promo: base defaults (source event cards) + per-option looks */
+.columns-promo {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-color);
+}
+
+.columns-promo h2 {
+  margin: 0 0 15px;
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--text-color);
+}
+
+.columns-promo a:any-link {
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.columns-promo > .columns-promo-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.columns-promo > .columns-promo-row + .columns-promo-row {
+  margin-top: 24px;
+}
+
+.columns-promo .columns-promo-item {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.columns-promo .columns-promo-empty {
+  display: none;
+}
+
+.columns-promo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.columns-promo .columns-promo-item > :first-child,
+.columns-promo .columns-promo-body > :first-child,
+.columns-promo .columns-promo-header > :first-child,
+.columns-promo .columns-promo-overlay > :first-child {
+  margin-top: 0;
+}
+
+/* image: title above an image card with overlaid text + button */
+.columns-promo.image .columns-promo-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.columns-promo.image .columns-promo-media img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.columns-promo.image .columns-promo-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 10%;
+}
+
+.columns-promo.image .columns-promo-item:nth-child(even) .columns-promo-overlay {
+  align-items: flex-end;
+  text-align: end;
+}
+
+/* shadow: elevated cards with boxed link rows */
+.columns-promo.shadow .columns-promo-item {
+  box-shadow: 0 2px 6px rgb(0 0 0 / 20%);
+  padding: 16px;
+  text-align: center;
+}
+
+.columns-promo.shadow ul {
+  padding: 0;
+  list-style: none;
+}
+
+.columns-promo.shadow .columns-promo-link {
+  margin: 16px 0;
+  text-align: start;
+}
+
+.columns-promo.shadow .columns-promo-link a {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 2px solid currentcolor;
+  text-decoration: none;
+}
+
+.columns-promo.shadow .columns-promo-link a::after {
+  content: '\2192';
+  flex: none;
+}
+
+/* shadow-blue: event card with a blue gradient date banner
+   (mobile: banner beside the text; >= 600px: banner above the text) */
+.columns-promo.shadow-blue > .columns-promo-row {
+  gap: 2px;
+}
+
+.columns-promo.shadow-blue > .columns-promo-row + .columns-promo-row {
+  margin-top: 2px;
+}
+
+.columns-promo.shadow-blue .columns-promo-item {
+  display: flex;
+  background-color: rgb(251 251 251);
+  box-shadow: 0 0 6px rgb(0 0 0 / 25%);
+}
+
+.columns-promo.shadow-blue .columns-promo-item.columns-promo-empty {
+  background: none;
+  box-shadow: none;
+}
+
+.columns-promo.shadow-blue .columns-promo-header {
+  flex: none;
+  box-sizing: border-box;
+  width: 120px;
+  padding: 15px;
+  background: linear-gradient(180deg, rgb(0 82 147), rgb(0 66 118));
+  color: rgb(255 255 255);
+}
+
+.columns-promo.shadow-blue .columns-promo-header h3 {
+  margin: 0 0 10px;
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 36px;
+  text-transform: uppercase;
+  color: rgb(255 255 255);
+}
+
+.columns-promo.shadow-blue .columns-promo-header p,
+.columns-promo.shadow-blue .columns-promo-header li,
+.columns-promo.shadow-blue .columns-promo-header h4 {
+  margin: 0;
+  overflow: hidden;
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 12px;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgb(255 255 255);
+}
+
+.columns-promo.shadow-blue .columns-promo-header ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.columns-promo.shadow-blue .columns-promo-body {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+}
+
+.columns-promo.shadow-blue .columns-promo-body p {
+  margin: 0;
+}
+
+/* grey: link lists with eyebrow headings */
+.columns-promo.grey .columns-promo-item {
+  padding: 16px;
+}
+
+/* call-to-action links (default look; shadow and image keep their own) */
+.columns-promo:not(.shadow) p.columns-promo-link {
+  margin: 0;
+}
+
+main .columns-promo:not(.image, .shadow) .columns-promo-link a:any-link,
+main .columns-promo:not(.image, .shadow) a.button:any-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 19.2px;
+  color: rgb(0 82 147);
+  text-decoration: none;
+  white-space: normal;
+}
+
+main .columns-promo:not(.image, .shadow) .columns-promo-link a:any-link::after,
+main .columns-promo:not(.image, .shadow) a.button:any-link::after {
+  content: '>';
+  margin-left: 0.45em;
+}
+
+main .columns-promo:not(.image, .shadow) .columns-promo-link a:any-link:hover,
+main .columns-promo:not(.image, .shadow) a.button:any-link:hover {
+  text-decoration: underline;
+}
+
+@media (width >= 600px) {
+  .columns-promo.shadow-blue .columns-promo-item {
+    flex-direction: column;
+    background-color: rgb(255 255 255);
+  }
+
+  .columns-promo.shadow-blue .columns-promo-header {
+    width: auto;
+    padding: 26px 23px 40px;
+  }
+
+  .columns-promo.shadow-blue .columns-promo-header p,
+  .columns-promo.shadow-blue .columns-promo-header li,
+  .columns-promo.shadow-blue .columns-promo-header h4 {
+    white-space: normal;
+  }
+
+  .columns-promo.shadow-blue .columns-promo-body {
+    padding: 23px;
+  }
+
+  .columns-promo.columns-promo-3-cols > .columns-promo-row,
+  .columns-promo.columns-promo-4-cols > .columns-promo-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .columns-promo.shadow-blue > .columns-promo-row {
+    gap: 32px;
+  }
+
+  .columns-promo.shadow-blue > .columns-promo-row + .columns-promo-row {
+    margin-top: 32px;
+  }
+}
+
+@media (width >= 900px) {
+  .columns-promo h2 {
+    font-size: 21px;
+    line-height: 25.2px;
+  }
+
+  .columns-promo > .columns-promo-row,
+  .columns-promo.columns-promo-3-cols > .columns-promo-row,
+  .columns-promo.columns-promo-4-cols > .columns-promo-row {
+    grid-template-columns: repeat(var(--columns-promo-cols, 2), 1fr);
+    gap: 32px;
+  }
+
+  .columns-promo .columns-promo-empty {
+    display: block;
+  }
+}

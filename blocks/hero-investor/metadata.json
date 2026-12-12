@@ -1,0 +1,22 @@
+{
+  "variantName": "hero-investor",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + link",
+    "purpose": "investor relations title hero with a stock quote bar"
+  },
+  "contentPattern": {
+    "structure": "Row 1: background image (optional). Row 2: heading (h1). Row 3+ (optional): stock quote bar, one cell per item (exchange/ticker, price, change, delay/date note)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_e63dd4f38f2f"
+  ],
+  "usage": "Investor Relations landing hero: title over a photo collage with a translucent stock-quote bar along the bottom.",
+  "reuseGuidance": "Use only for investor pages that show a stock quote strip. Quote values are authored static text (no live feed). For a plain title hero use hero."
+}

@@ -1,0 +1,22 @@
+{
+  "variantName": "search-resource-library",
+  "baseBlock": "search",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + field + button",
+    "purpose": "Resource library search: title, keyword box, sort selector, result count and result grid"
+  },
+  "contentPattern": {
+    "structure": "key/value rows, all optional: Title | text; Placeholder | text; Sort | options list; Sort label | text; Results label | text; No results | text; Source | link to same-origin index JSON (default /query-index.json)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_233b99c3c16e"
+  ],
+  "usage": "Resource / document library landing pages.",
+  "reuseGuidance": "Forked from boilerplate search. With an authored Source all items are listed on load; otherwise the default index is fetched on first search. Only same-origin sources are fetched."
+}

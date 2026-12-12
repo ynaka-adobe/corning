@@ -1,0 +1,118 @@
+/* full-bleed blue band around the bar (the block sits in a shared section) */
+main .section > .cta-bar-wrapper {
+  max-width: none;
+  padding: 40px 32px;
+  background-color: rgb(26 69 215);
+}
+
+.cta-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0;
+  font-family: "Nouvelle Grotesk", var(--heading-font-family);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 35px;
+  letter-spacing: -0.84px;
+  color: rgb(255 255 255);
+  text-align: center;
+}
+
+.cta-bar .cta-bar-text {
+  width: 100%;
+}
+
+.cta-bar .cta-bar-text h2,
+.cta-bar .cta-bar-text p {
+  margin: 0 0 32px;
+  font-family: "Nouvelle Grotesk", var(--heading-font-family);
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 22.5px;
+  letter-spacing: -0.54px;
+  color: rgb(255 255 255);
+  text-align: center;
+}
+
+.cta-bar .cta-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.cta-bar .cta-bar-actions p {
+  margin: 0;
+}
+
+main .cta-bar a.button:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  margin: 0;
+  padding: 0 24px;
+  border: 1px solid rgb(0 0 0 / 20%);
+  border-radius: 30px;
+  outline: 3px none rgb(33 37 41);
+  background-color: rgb(255 255 255);
+  font-family: Roboto, roboto-fallback, var(--body-font-family);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 22.5px;
+  letter-spacing: normal;
+  color: rgb(33 37 41);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+main .cta-bar a.button:any-link:hover {
+  border-color: rgb(0 0 0);
+}
+
+main .cta-bar a.button:any-link:focus-visible {
+  border-color: rgb(26 69 215);
+  outline: 2px solid rgb(0 0 0);
+  background-color: rgb(26 69 215);
+  color: rgb(255 255 255);
+}
+
+@media (width >= 900px) {
+  main .section > .cta-bar-wrapper {
+    padding: 68px 32px;
+  }
+
+  .cta-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.96px;
+  }
+
+  .cta-bar .cta-bar-text {
+    width: auto;
+  }
+
+  .cta-bar .cta-bar-text h2,
+  .cta-bar .cta-bar-text p {
+    margin: 0;
+    font-size: 30px;
+    line-height: 37.5px;
+    letter-spacing: -0.9px;
+    text-align: start;
+  }
+
+  .cta-bar .cta-bar-actions {
+    flex-shrink: 0;
+  }
+}

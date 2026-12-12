@@ -1,0 +1,22 @@
+{
+  "variantName": "cta-bar",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + button",
+    "purpose": "full-width bar with a one-line call to action and a button on the right"
+  },
+  "contentPattern": {
+    "structure": "one row, two cells: cell 1 heading or short text; cell 2 one or more button links (a single cell whose last paragraph holds only links also works)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_4bbb4197f01a"
+  ],
+  "usage": "Careers pages: 'Get tailored job recommendations based on your interests.' with a Get Started button.",
+  "reuseGuidance": "Use for a single-line prompt plus one or two buttons. For longer copy or images use callout or banner instead."
+}

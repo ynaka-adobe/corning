@@ -1,0 +1,149 @@
+/* table-data: structural styles only; brand styling comes from the design pass */
+.table-data {
+  width: 100%;
+}
+
+.table-data .table-data-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-data table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-data th,
+.table-data td {
+  padding: 12px 16px;
+  border: 1px solid #d8d8d8;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* first column carries the row labels */
+.table-data td:first-child {
+  text-align: left;
+}
+
+.table-data th {
+  font-weight: bold;
+}
+
+.table-data th p,
+.table-data td p {
+  margin: 0;
+}
+
+.table-data td p + p {
+  margin-top: 0.25em;
+}
+
+.table-data img {
+  max-width: 100%;
+  height: auto;
+}
+
+.table-data .table-data-intro > :first-child,
+.table-data .table-data-notes > :first-child {
+  margin-top: 0;
+}
+
+.table-data .table-data-intro {
+  margin-bottom: 16px;
+}
+
+.table-data .table-data-notes {
+  margin-top: 16px;
+}
+
+/* default look: spec table (source .module-table) */
+.table-data:not(.shadow, .shadow-2) {
+  margin: 0 0 20px;
+  color: var(--text-color);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* source module leaves 50px of white space under the table */
+.table-data:not(.shadow, .shadow-2) .table-data-scroll {
+  padding-bottom: 50px;
+}
+
+.table-data:not(.shadow, .shadow-2) th,
+.table-data:not(.shadow, .shadow-2) td {
+  padding: 15px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table-data:not(.shadow, .shadow-2) thead th {
+  padding: 10px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.table-data:not(.shadow, .shadow-2) thead th :is(strong, b) {
+  font-weight: 700;
+}
+
+@media (width >= 900px) {
+  /* two-column spec tables split evenly, as in the source */
+  .table-data:not(.shadow, .shadow-2) tr > :first-child:nth-last-child(2),
+  .table-data:not(.shadow, .shadow-2) tr > :last-child:nth-child(2) {
+    width: 50%;
+  }
+}
+
+/* shadow / shadow-2: boxed panel holding intro text and table */
+.table-data.shadow,
+.table-data.shadow-2 {
+  border: 1px solid #d8d8d8;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+}
+
+.table-data.shadow .table-data-intro,
+.table-data.shadow-2 .table-data-intro {
+  margin: 0;
+  padding: 24px 16px;
+}
+
+.table-data.shadow .table-data-notes,
+.table-data.shadow-2 .table-data-notes {
+  margin: 0;
+  padding: 16px;
+}
+
+/* drop the outer cell borders so the panel border frames the table */
+.table-data.shadow tr > :first-child,
+.table-data.shadow-2 tr > :first-child {
+  border-left: 0;
+}
+
+.table-data.shadow tr > :last-child,
+.table-data.shadow-2 tr > :last-child {
+  border-right: 0;
+}
+
+.table-data.shadow tbody tr:last-child > *,
+.table-data.shadow-2 tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* shadow-2: descriptive text cells, left aligned */
+.table-data.shadow-2 td {
+  text-align: left;
+  vertical-align: top;
+}
+
+/* shadow: every column centred */
+.table-data.shadow td:first-child {
+  text-align: center;
+}
+
+.table-data.shadow-2 .table-data-scroll:first-child {
+  padding-top: 48px;
+}

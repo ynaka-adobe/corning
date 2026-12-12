@@ -1,0 +1,346 @@
+/* cards-tile: image tiles with heading/text/link overlaid on the image */
+
+/* full-bleed looks (default, alt-5, stats) span the viewport like the source */
+main > .section > .cards-tile-wrapper:has(> .cards-tile:not(.alt-3, .shadow)) {
+  max-width: 100%;
+  padding: 0;
+}
+
+.cards-tile {
+  color: rgb(30 30 30);
+}
+
+.cards-tile ul:has(> .cards-tile-card) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+}
+
+.cards-tile .cards-tile-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+/* image fills the tile; body sits on top of it */
+.cards-tile .cards-tile-card-image {
+  position: absolute;
+  inset: 0;
+  line-height: 0;
+}
+
+.cards-tile .cards-tile-card-image picture,
+.cards-tile .cards-tile-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* bottom gradient: black at 30% opacity over the lower half */
+.cards-tile .cards-tile-card.has-image::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, transparent, #000);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.cards-tile .cards-tile-card-body {
+  position: relative;
+  z-index: 1;
+  padding: 0 20px 12px;
+}
+
+.cards-tile .cards-tile-card.has-image {
+  color: #fff;
+}
+
+.cards-tile .cards-tile-card-body h2,
+.cards-tile .cards-tile-card-body h3 {
+  margin: 0 0 12px;
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 18px;
+  color: inherit;
+}
+
+.cards-tile .cards-tile-card-body p {
+  margin: 0 0 10px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.cards-tile .cards-tile-card-body a:any-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.cards-tile .cards-tile-card-body a:any-link:hover {
+  color: rgb(0 82 147);
+  text-decoration: none;
+}
+
+/* stretched link: whole tile is clickable when it holds one link */
+.cards-tile .cards-tile-card.is-linked .cards-tile-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.cards-tile .cards-tile-card.is-linked:focus-within {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+/* expanded description: the source shows it only after expanding the tile */
+.cards-tile:is(.alt-3, .alt-5) .cards-tile-card-more {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* alt-3 / alt-5: full-width stacked tiles, text at the top on mobile */
+.cards-tile:is(.alt-3, .alt-5) ul:has(> .cards-tile-card) {
+  grid-template-columns: 1fr;
+}
+
+.cards-tile:is(.alt-3, .alt-5) .cards-tile-card {
+  justify-content: flex-start;
+  aspect-ratio: auto;
+  height: 180px;
+}
+
+.cards-tile.alt-5 .cards-tile-card {
+  height: 195px;
+}
+
+.cards-tile:is(.alt-3, .alt-5) .cards-tile-card-body {
+  padding: 30px;
+}
+
+.cards-tile:is(.alt-3, .alt-5) .cards-tile-card-body h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.cards-tile:is(.alt-3, .alt-5) .cards-tile-card-body .cards-tile-card-cta a:any-link {
+  display: inline-block;
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 19.2px;
+  color: #fff;
+}
+
+/* alt-5 mobile shows heading + CTA only; the summary appears on desktop */
+.cards-tile.alt-5 .cards-tile-card-body p:where(:not(.cards-tile-card-cta, .cards-tile-card-more)) {
+  display: none;
+}
+
+/* stats: portrait image tiles, heading in the lower third; swipeable row on mobile */
+.cards-tile.stats ul:has(> .cards-tile-card) {
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  grid-auto-columns: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cards-tile.stats .cards-tile-card {
+  aspect-ratio: 1352 / 1668;
+  scroll-snap-align: start;
+}
+
+.cards-tile.stats .cards-tile-card-body {
+  padding: 0 23px 132px;
+}
+
+.cards-tile.stats .cards-tile-card-body h2,
+.cards-tile.stats .cards-tile-card-body h3 {
+  margin-bottom: 15px;
+  font-size: 21px;
+  line-height: 25.2px;
+}
+
+/* shadow: framed image cards with large title, copy and a glass button */
+.cards-tile.shadow ul:has(> .cards-tile-card) {
+  grid-template-columns: 1fr;
+  gap: 55px;
+}
+
+.cards-tile.shadow .cards-tile-card {
+  justify-content: center;
+  aspect-ratio: auto;
+  background-color: #fff;
+  box-shadow: rgb(221 221 221) 0 0 0 1px, rgb(238 238 238) 0 2px 4px 0;
+  transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.cards-tile.shadow .cards-tile-card:hover {
+  background-color: rgb(249 249 249);
+  box-shadow: rgb(221 221 221) 0 0 0 1px, rgb(204 204 204) 0 1px 10px 0;
+}
+
+.cards-tile.shadow .cards-tile-card.has-image::before {
+  content: none;
+}
+
+.cards-tile.shadow .cards-tile-card.is-linked:focus-within {
+  outline: none;
+}
+
+.cards-tile.shadow .cards-tile-card-body {
+  padding: 80px 35px;
+}
+
+.cards-tile.shadow .cards-tile-card-body h3 {
+  margin: 0 0 20px;
+  font-size: 32px;
+  line-height: 35.2px;
+  text-align: left;
+}
+
+.cards-tile.shadow .cards-tile-card-body p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 21px;
+}
+
+.cards-tile.shadow .cards-tile-card-body .cards-tile-card-cta {
+  margin-top: 20px;
+}
+
+.cards-tile.shadow .cards-tile-card-body .cards-tile-card-cta a:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 42px;
+  padding: 9px 22px;
+  border: 1px solid rgb(231 231 231);
+  background-color: rgb(255 255 255 / 20%);
+  color: #fff;
+  font-family: theSans, Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.14px;
+  line-height: 42px;
+  outline: 0 none;
+  transition: none;
+}
+
+.cards-tile.shadow .cards-tile-card-body .cards-tile-card-cta a:any-link:focus-visible {
+  outline: 2px dotted #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cards-tile:not(.alt-3, .alt-5, .shadow) .cards-tile-card-image img {
+    transition: transform 0.3s ease;
+  }
+
+  .cards-tile:not(.alt-3, .alt-5, .shadow) .cards-tile-card:hover .cards-tile-card-image img {
+    transform: scale(1.1);
+  }
+}
+
+@media (width >= 600px) {
+  .cards-tile.stats ul:has(> .cards-tile-card) {
+    grid-auto-columns: 50%;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-tile ul:has(> .cards-tile-card) {
+    grid-template-columns: repeat(min(var(--cards-tile-count, 4), 5), 1fr);
+  }
+
+  .cards-tile .cards-tile-card-body h2,
+  .cards-tile .cards-tile-card-body h3 {
+    font-size: 21px;
+    line-height: 25.2px;
+  }
+
+  /* alt (legacy look): taller tiles */
+  .cards-tile.alt .cards-tile-card {
+    min-height: 440px;
+  }
+
+  /* alt-3 / alt-5: three tall tiles, text anchored at the bottom */
+  .cards-tile:is(.alt-3, .alt-5) ul:has(> .cards-tile-card) {
+    grid-template-columns: repeat(min(var(--cards-tile-count, 3), 3), 1fr);
+  }
+
+  .cards-tile:is(.alt-3, .alt-5) .cards-tile-card {
+    justify-content: flex-end;
+    height: 475px;
+  }
+
+  .cards-tile.alt-5 .cards-tile-card {
+    height: 600px;
+  }
+
+  .cards-tile.alt-3 .cards-tile-card-body {
+    padding: 30px 5px 30px 30px;
+  }
+
+  .cards-tile.alt-5 .cards-tile-card-body {
+    padding: 30px 0 30px 30px;
+  }
+
+  .cards-tile:is(.alt-3, .alt-5) .cards-tile-card-body h3 {
+    font-size: 21px;
+    line-height: 25.2px;
+  }
+
+  /* collapsed tile on desktop: CTA hidden, tile itself stays the link */
+  .cards-tile:is(.alt-3, .alt-5) .cards-tile-card-body .cards-tile-card-cta {
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .cards-tile.alt-5 .cards-tile-card-body p:where(:not(.cards-tile-card-cta, .cards-tile-card-more)) {
+    display: block;
+  }
+
+  .cards-tile.stats ul:has(> .cards-tile-card) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(min(var(--cards-tile-count, 4), 5), 1fr);
+    overflow-x: visible;
+  }
+
+  .cards-tile.shadow ul:has(> .cards-tile-card) {
+    grid-template-columns: repeat(min(var(--cards-tile-count, 2), 2), 1fr);
+    gap: 30px;
+  }
+
+  .cards-tile.shadow .cards-tile-card {
+    aspect-ratio: 1;
+  }
+
+  .cards-tile.shadow .cards-tile-card-body {
+    padding: 40px 28.1% 40px 13.5%;
+  }
+
+  .cards-tile.shadow .cards-tile-card-body h3 {
+    font-size: 45px;
+    line-height: 49.5px;
+  }
+}

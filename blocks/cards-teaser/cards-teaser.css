@@ -1,0 +1,279 @@
+/* outer spacing: carousel module (text cards) 30px below its heading, 50px after;
+   "cards" component (image cards) 55px above and below */
+.cards-teaser {
+  margin: 30px 0 50px;
+}
+
+.cards-teaser:where(:has(.cards-teaser-card-image)) {
+  margin: 55px 0;
+}
+
+.cards-teaser .cards-teaser-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+
+/* image cards: stacked flush on mobile, 30px columns and 15px rows from tablet up */
+.cards-teaser .cards-teaser-list:where(:has(.cards-teaser-card-image)) {
+  gap: 0;
+}
+
+/* text-only cards (source: story snippets multimedia carousel item) */
+.cards-teaser .cards-teaser-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px inset rgb(0 0 0 / 20%);
+  background-color: #fff;
+  box-shadow: 0 0 5px rgb(0 0 0 / 20%);
+}
+
+.cards-teaser .cards-teaser-card-image {
+  line-height: 0;
+}
+
+.cards-teaser .cards-teaser-card-image img {
+  width: 100%;
+  aspect-ratio: 40 / 21;
+  object-fit: cover;
+}
+
+.cards-teaser .cards-teaser-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 12px 50px;
+}
+
+.cards-teaser .cards-teaser-card :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 15px;
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--text-color);
+}
+
+.cards-teaser .cards-teaser-card p {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-color);
+}
+
+/* inline text links in card copy */
+.cards-teaser .cards-teaser-card p a:any-link {
+  color: rgb(0 82 147);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+
+/* linked card titles keep the title colour (source title links do not turn blue) */
+.cards-teaser .cards-teaser-card :is(h1, h2, h3, h4, h5, h6) a:any-link {
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+
+.cards-teaser .cards-teaser-card :is(h1, h2, h3, h4, h5, h6) a:any-link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cards-teaser .cards-teaser-card p a:any-link:hover,
+.cards-teaser .cards-teaser-card p a:any-link:focus-visible {
+  color: rgb(76 134 179);
+  text-decoration: none;
+}
+
+/* image cards (source: "cards" component, .card__wrap) */
+.cards-teaser .cards-teaser-card:where(:has(.cards-teaser-card-image)) {
+  border: 0;
+  background-color: #fff;
+  box-shadow: 0 0 0 1px #ddd, 0 2px 4px #eee;
+  transition: 0.2s ease-in-out;
+}
+
+.cards-teaser .cards-teaser-card:where(:has(.cards-teaser-card-image)):hover,
+.cards-teaser .cards-teaser-card:where(:has(.cards-teaser-card-image)):focus-within {
+  background-color: #f9f9f9;
+  box-shadow: 0 0 0 1px #ddd, 0 1px 10px #ccc;
+}
+
+.cards-teaser .cards-teaser-card:where(:has(.cards-teaser-card-image)) .cards-teaser-card-body {
+  padding: 10px 20px 30px;
+  color: rgb(85 85 85);
+}
+
+.cards-teaser .cards-teaser-card:where(:has(.cards-teaser-card-image)) :is(h1, h2, h3, h4, h5, h6) {
+  margin: 15px 0;
+  font-size: 21px;
+  line-height: 25.2px;
+}
+
+.cards-teaser .cards-teaser-card:where(:has(.cards-teaser-card-image)) p {
+  margin: 0 0 15px;
+  font-family: var(--body-font-family);
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.cards-teaser .cards-teaser-card:where(:has(.cards-teaser-card-image)) p.cards-teaser-card-cta {
+  margin-bottom: 0;
+}
+
+/* pin the first CTA (and any following) to the bottom of the card */
+.cards-teaser .cards-teaser-card-cta-first,
+.cards-teaser .cards-teaser-card-body .prosemirror-editor:has(.cards-teaser-card-cta-first) {
+  margin-top: auto;
+  padding-top: 15px;
+}
+
+/* image cards: the copy above already ends with a 15px margin */
+.cards-teaser .cards-teaser-card:where(:has(.cards-teaser-card-image)) .cards-teaser-card-cta-first,
+.cards-teaser .cards-teaser-card:where(:has(.cards-teaser-card-image)) .cards-teaser-card-body .prosemirror-editor:has(.cards-teaser-card-cta-first) {
+  padding-top: 0;
+}
+
+.cards-teaser .prosemirror-editor .cards-teaser-card-cta-first {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.cards-teaser .cards-teaser-card p.cards-teaser-card-cta {
+  display: block;
+}
+
+/* simple "Learn More >" text link (bold/italic button variants keep their own styles) */
+main .cards-teaser .cards-teaser-card-cta a:any-link:not(.primary, .secondary) {
+  display: block;
+  width: fit-content;
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 19.2px;
+  color: rgb(0 82 147);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+
+main .cards-teaser .cards-teaser-card-cta a:any-link:not(.primary, .secondary):hover,
+main .cards-teaser .cards-teaser-card-cta a:any-link:not(.primary, .secondary):focus-visible {
+  color: rgb(76 134 179);
+  text-decoration: none;
+}
+
+/* image cards: "Read More" CTA is regular-weight body copy */
+main .cards-teaser .cards-teaser-card:where(:has(.cards-teaser-card-image)) .cards-teaser-card-cta a:any-link:not(.primary, .secondary) {
+  font-family: var(--body-font-family);
+  font-size: 15px;
+  line-height: 23px;
+}
+
+main .cards-teaser .cards-teaser-card-cta a:any-link:not(.primary, .secondary)::after {
+  content: ">" / "";
+  margin-left: 10px;
+}
+
+/* centered / centered-2: image-topped cards with centered CTA */
+.cards-teaser.centered .cards-teaser-card-body {
+  padding: 24px 32px;
+  text-align: center;
+}
+
+.cards-teaser.centered-2 .cards-teaser-card-body {
+  padding: 24px 32px;
+}
+
+.cards-teaser.centered-2 .cards-teaser-card-cta {
+  text-align: center;
+}
+
+/* grey: text-only cards on a tinted section */
+.cards-teaser.grey .cards-teaser-card-body {
+  padding: 24px 30px;
+}
+
+/* light: image cards in a narrower two-column grid */
+.cards-teaser.light .cards-teaser-card-body {
+  padding: 24px 30px;
+}
+
+/* dark: white cards on a tinted background with a button CTA */
+.cards-teaser.dark .cards-teaser-card {
+  border: 0;
+  box-shadow: none;
+}
+
+.cards-teaser.dark .cards-teaser-card-body {
+  padding: 32px 30px;
+}
+
+/* alt-2: borderless, heading above image, link below */
+.cards-teaser.alt-2 .cards-teaser-card {
+  border: 0;
+  box-shadow: none;
+}
+
+.cards-teaser.alt-2 .cards-teaser-card-title {
+  margin: 0 0 12px;
+}
+
+.cards-teaser.alt-2 .cards-teaser-card-image img {
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: auto;
+}
+
+.cards-teaser.alt-2 .cards-teaser-card-body {
+  padding: 24px 0 0;
+}
+
+@media (width >= 600px) {
+  .cards-teaser .cards-teaser-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cards-teaser .cards-teaser-list:where(:has(.cards-teaser-card-image)) {
+    gap: 15px 30px;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-teaser .cards-teaser-card :is(h1, h2, h3, h4, h5, h6) {
+    font-size: 21px;
+    line-height: 25.2px;
+  }
+
+  .cards-teaser .cards-teaser-list {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  /* image cards keep the source's one-third column width, even with fewer cards */
+  .cards-teaser .cards-teaser-list:where(:has(.cards-teaser-card-image)) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cards-teaser.centered .cards-teaser-list,
+  .cards-teaser.centered-2 .cards-teaser-list,
+  .cards-teaser.grey .cards-teaser-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cards-teaser.light .cards-teaser-list {
+    grid-template-columns: repeat(2, minmax(0, 525px));
+  }
+
+  .cards-teaser.dark .cards-teaser-list {
+    grid-template-columns: repeat(2, minmax(0, 360px));
+    justify-content: center;
+  }
+
+  .cards-teaser.alt-2 .cards-teaser-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

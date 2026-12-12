@@ -1,0 +1,22 @@
+{
+  "variantName": "job-search-toolbar",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "field",
+    "purpose": "Results summary and sort selector above careers search results"
+  },
+  "contentPattern": {
+    "structure": "single row: Results summary text (may use {visible}/{total} tokens) | Sort options (list; first is default; link items navigate) | optional visible sort label"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_fa217b10f9f7"
+  ],
+  "usage": "Place above job-listing.",
+  "reuseGuidance": "Plain sort options set ?sort= and fire job-search:sort; summary tokens are filled from job-listing:update."
+}

@@ -1,0 +1,130 @@
+{
+  "variantName": "columns-media",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + heading + text + link",
+    "purpose": "Two-column media + text layout: an image or video (YouTube/Vimeo/MP4 link, optional poster picture) beside a heading, copy and link/button"
+  },
+  "contentPattern": {
+    "structure": "One row per media/text pair; each row has two cells: a media cell (a picture alone, or a single video link with optional poster picture) and a text cell (heading, paragraphs, list, links/buttons). Either cell order is allowed",
+    "rows": "one row per column set",
+    "cells": "2 (media, text)"
+  },
+  "options": [
+    {
+      "class": "image",
+      "label": "Image"
+    },
+    {
+      "class": "borderless",
+      "label": "Borderless"
+    },
+    {
+      "class": "background-image",
+      "label": "Background Image"
+    },
+    {
+      "class": "borderless-2",
+      "label": "Borderless 2"
+    },
+    {
+      "class": "borderless-3",
+      "label": "Borderless 3"
+    },
+    {
+      "class": "borderless-4",
+      "label": "Borderless 4"
+    },
+    {
+      "class": "borderless-5",
+      "label": "Borderless 5"
+    },
+    {
+      "class": "borderless-6",
+      "label": "Borderless 6"
+    }
+  ],
+  "memberVariantIds": [
+    "v_12e520a7e450",
+    "v_668fce5df959",
+    "v_79e2bf735769",
+    "v_8042dca4edaa",
+    "v_c04645af8311",
+    "v_19fe51ff5255-1",
+    "v_b642eaada967",
+    "v_0af3ae9783d9-16",
+    "v_246031e4e34b",
+    "v_0af3ae9783d9-29",
+    "v_29a50a5f8486",
+    "v_90f0d8c31996"
+  ],
+  "usage": "Text beside a photo or video; split panels with flush media (default, image, background-image) and unframed gapped layouts with embedded video (borderless 1-6).",
+  "reuseGuidance": "Use for any 2-column text + image/video pairing. For text-only multi-column layouts use columns-text; for plain columns use columns.",
+  "memberDescriptions": [
+    {
+      "variantId": "v_12e520a7e450",
+      "option": null,
+      "description": "image + heading + text + link"
+    },
+    {
+      "variantId": "v_668fce5df959",
+      "option": "image",
+      "description": "link + image + heading + text"
+    },
+    {
+      "variantId": "v_79e2bf735769",
+      "option": "borderless",
+      "description": "heading + button + field + video"
+    },
+    {
+      "variantId": "v_8042dca4edaa",
+      "option": "background-image",
+      "description": "image + heading + text"
+    },
+    {
+      "variantId": "v_c04645af8311",
+      "option": "borderless-2",
+      "description": "heading + text + video"
+    },
+    {
+      "variantId": "v_19fe51ff5255-1",
+      "option": null,
+      "description": "text + link"
+    },
+    {
+      "variantId": "v_b642eaada967",
+      "option": null,
+      "description": "image + heading + text + list"
+    },
+    {
+      "variantId": "v_0af3ae9783d9-16",
+      "option": "borderless-3",
+      "description": "heading + text + list + link + video"
+    },
+    {
+      "variantId": "v_246031e4e34b",
+      "option": "borderless-4",
+      "description": "video + heading + text + link"
+    },
+    {
+      "variantId": "v_0af3ae9783d9-29",
+      "option": "borderless-5",
+      "description": "video + link + image + text"
+    },
+    {
+      "variantId": "v_29a50a5f8486",
+      "option": "image",
+      "description": "link + image + heading + text"
+    },
+    {
+      "variantId": "v_90f0d8c31996",
+      "option": "borderless-6",
+      "description": "video + button + text"
+    }
+  ]
+}

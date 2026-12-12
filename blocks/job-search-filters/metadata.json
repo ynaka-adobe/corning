@@ -1,0 +1,22 @@
+{
+  "variantName": "job-search-filters",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + button + field + list",
+    "purpose": "Collapsible facet sidebar for careers job search (Category, Country/Region, State/Province, City, Remote)"
+  },
+  "contentPattern": {
+    "structure": "one row per facet: Facet label | Options (list; \"Name (count)\" counts optional; link items navigate) | optional search-within placeholder | optional \"open\" to start expanded"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_8d16f701f0ed"
+  ],
+  "usage": "Careers search sidebar next to job-listing.",
+  "reuseGuidance": "Selections sync to the URL (?facet=value) and fire document event job-search:filter {filters}. Counts are authored, not recomputed."
+}

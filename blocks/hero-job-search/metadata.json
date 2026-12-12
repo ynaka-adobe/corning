@@ -1,0 +1,48 @@
+{
+  "variantName": "hero-job-search",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "image + heading + field + button"
+  },
+  "contentPattern": {
+    "structure": "Row 1 (optional): image. Row 2: heading + optional text (e.g. Join us.). Row 3: search link - href is the job search URL (an empty query param such as ?keyword= names the search field, default q), link text is the button label; optional plain-text paragraph in the same row is the input placeholder.",
+    "rows": [
+      {
+        "name": "image",
+        "cells": [
+          "picture"
+        ],
+        "optional": true
+      },
+      {
+        "name": "content",
+        "cells": [
+          "heading + text?"
+        ]
+      },
+      {
+        "name": "search",
+        "cells": [
+          "search link + placeholder text?"
+        ]
+      }
+    ]
+  },
+  "options": [
+    {
+      "class": "light",
+      "label": "Light"
+    }
+  ],
+  "memberVariantIds": [
+    "v_5e7237ce9d67",
+    "v_fff9225ebea5"
+  ],
+  "usage": "Careers hero with a job search box that submits to the careers search site.",
+  "reuseGuidance": "Use on careers pages that open with a job search. Default: content and search on the left with the image covering the right half. light: compact heading-left / search-right bar without an image."
+}

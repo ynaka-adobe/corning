@@ -1,0 +1,23 @@
+{
+  "variantName": "cards-news",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + heading + text + link",
+    "purpose": "newsroom module: one featured news item with a full-bleed photo and overlaid text on the left, further news items stacked on the right"
+  },
+  "contentPattern": {
+    "structure": "One row per news item; the first row is the featured item. Cell 1: image (used only for the featured item, optional). Cell 2: headline (heading), date or type/date paragraph, optional summary paragraph, Read More link paragraph"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_de4d4f4c4fca",
+    "v_fd5f84b2503c"
+  ],
+  "usage": "Latest news / press release modules: first item featured, typically two more items listed beside it.",
+  "reuseGuidance": "Use when one news item should be highlighted over a short list. For uniform article grids use cards-article."
+}

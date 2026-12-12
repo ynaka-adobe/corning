@@ -1,0 +1,24 @@
+{
+  "variantName": "news-list-controls",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "field + button",
+    "purpose": "Newsroom listing controls: filter bar (month/year + clear), items-per-page selector, pagination"
+  },
+  "contentPattern": {
+    "structure": "one row per control, first cell is the type: Title | text; Filter | label | options; Per Page | label | options (bold = default); Clear | button text; Pagination | page links or numbers. Unkeyed rows fall back by content (heading = title, links = pagination, list = filter)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_0d2a9372fef0",
+    "v_0de4b8a447e8",
+    "v_41910db385a7"
+  ],
+  "usage": "Any combination of rows; one block instance may hold only the filter bar, only per-page, or only pagination.",
+  "reuseGuidance": "Link options/pages navigate; plain options sync to the URL (?month=&year=&per-page=&page=) and fire news-list:change {filters, perPage, page}."
+}

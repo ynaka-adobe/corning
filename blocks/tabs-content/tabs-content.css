@@ -1,0 +1,151 @@
+/* tabs-content: tab bar over panels (source: corning.com .tabs.story nav) */
+.tabs-content {
+  margin: 0 0 20px;
+  color: rgb(30 30 30);
+  text-align: center;
+
+  /* 5px grey rail across the full block under the 55px tabs */
+  background: linear-gradient(rgb(229 229 229), rgb(229 229 229)) no-repeat 0 55px / 100% 5px;
+}
+
+/* centred bar of equal-width tabs (each as wide as the widest label) */
+.tabs-content .tabs-content-list {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 0;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 0 5px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs-content .tabs-content-tab {
+  position: relative;
+  flex: 0 0 max-content;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: rgb(30 30 30);
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 16.8px;
+  font-weight: 400;
+  line-height: 20.16px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* both the <button> (panel tabs) and the <a> (nav tabs) carry the hit area */
+.tabs-content button.tabs-content-tab,
+.tabs-content .tabs-content-tab > a {
+  display: block;
+  box-sizing: border-box;
+  height: 55px;
+  padding: 5px 30px 10px;
+  cursor: pointer;
+}
+
+.tabs-content .tabs-content-tab > a:any-link {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+
+.tabs-content .tabs-content-tab p {
+  margin: 0;
+}
+
+.tabs-content .tabs-content-tab::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 5px;
+  background-color: transparent;
+}
+
+.tabs-content button.tabs-content-tab[aria-selected='true']::after,
+.tabs-content .tabs-content-tab.active::after {
+  background-color: rgb(0 82 147);
+}
+
+.tabs-content button.tabs-content-tab:focus-visible,
+.tabs-content .tabs-content-tab > a:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: -4px;
+}
+
+.tabs-content .tabs-content-panel {
+  /* source nav carries margin-bottom: 20px above the panel carousel */
+  padding: 20px 0 0;
+  text-align: start;
+}
+
+.tabs-content .tabs-content-panel[hidden] {
+  display: none;
+}
+
+.tabs-content .tabs-content-panel[aria-busy='true'] {
+  min-height: 200px;
+}
+
+/* a fragment that failed to load leaves only the tab bar */
+.tabs-content .tabs-content-panel[data-fragment-state='error']:empty {
+  display: none;
+}
+
+/* alt: compact, left-aligned, uppercase trail with slash separators */
+.tabs-content.alt {
+  background: none;
+  text-align: start;
+}
+
+.tabs-content.alt .tabs-content-list {
+  display: flex;
+  justify-content: flex-start;
+  width: auto;
+  margin: 0;
+  padding-bottom: 0;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: var(--body-font-size-xs, 12px);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tabs-content.alt .tabs-content-tab {
+  margin: 0;
+  border-bottom: 0;
+  font: inherit;
+  font-weight: normal;
+  line-height: 1.4;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.tabs-content.alt .tabs-content-tab::after {
+  content: none;
+}
+
+.tabs-content.alt button.tabs-content-tab,
+.tabs-content.alt .tabs-content-tab > a {
+  height: auto;
+  padding: 12px 0;
+}
+
+.tabs-content.alt .tabs-content-tab + .tabs-content-tab::before {
+  content: '/';
+  padding: 0 12px;
+}
+
+.tabs-content.alt.tabs-content-is-nav .tabs-content-tab {
+  display: flex;
+  align-items: center;
+}
+
+.tabs-content.alt button.tabs-content-tab[aria-selected='true'] {
+  text-decoration: underline;
+}

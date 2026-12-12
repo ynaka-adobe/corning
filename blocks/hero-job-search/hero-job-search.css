@@ -1,0 +1,373 @@
+.hero-job-search-container .hero-job-search-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+/* shared base (light option keeps these rules) */
+.hero-job-search {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-job-search .hero-job-search-media picture,
+.hero-job-search .hero-job-search-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-job-search .hero-job-search-media img {
+  max-height: 320px;
+}
+
+.hero-job-search .hero-job-search-inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.hero-job-search .hero-job-search-content > :first-child {
+  margin-top: 0;
+}
+
+.hero-job-search .hero-job-search-content > :last-child {
+  margin-bottom: 0;
+}
+
+.hero-job-search .hero-job-search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 640px;
+  padding: 8px;
+  background-color: var(--background-color);
+}
+
+.hero-job-search .hero-job-search-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hero-job-search .hero-job-search-form input {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--text-color);
+}
+
+.hero-job-search .hero-job-search-submit {
+  flex: 0 0 auto;
+  margin: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* default look: image on top (mobile), full-bleed image with overlaid content (desktop) */
+.hero-job-search:not(.light) {
+  display: grid;
+  color: rgb(33 37 41);
+}
+
+.hero-job-search:not(.light) .hero-job-search-media img {
+  height: 156px;
+  max-height: none;
+}
+
+.hero-job-search:not(.light) .hero-job-search-inner {
+  width: 100%;
+  max-width: 1340px;
+  gap: 0;
+  padding: 32px 16px;
+}
+
+.hero-job-search:not(.light) .hero-job-search-content h1 {
+  margin: 0;
+  padding: 0 0 16px;
+  font-family: "Nouvelle Grotesk", var(--heading-font-family);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 30.8px;
+  letter-spacing: -0.84px;
+  color: rgb(26 69 215);
+}
+
+.hero-job-search:not(.light) .hero-job-search-content p {
+  margin: 0;
+  padding: 0 0 40px;
+  font-family: "Nouvelle Grotesk", var(--heading-font-family);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 23.4px;
+  letter-spacing: -0.18px;
+  color: rgb(26 69 215);
+}
+
+/* search box: mobile stacks the bordered field above a full-width button */
+.hero-job-search:not(.light) .hero-job-search-form,
+.hero-job-search.light .hero-job-search-form {
+  position: relative;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  font-family: Roboto, roboto-fallback, var(--body-font-family);
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 30px;
+  color: rgb(57 57 57);
+  background-color: transparent;
+}
+
+/* search icon inside the field */
+.hero-job-search:not(.light) .hero-job-search-form::before,
+.hero-job-search.light .hero-job-search-form::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 32px;
+  height: 32px;
+  background-color: rgb(33 37 41);
+  mask: url("../../icons/search.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.hero-job-search:not(.light) .hero-job-search-form input,
+.hero-job-search.light .hero-job-search-form input {
+  box-sizing: border-box;
+  flex: 1 1 100%;
+  height: 48px;
+  padding: 0 12px 0 45px;
+  border: 1px solid rgb(189 189 189);
+  border-radius: 0;
+  outline: none;
+  background: rgb(255 255 255);
+  font-family: Roboto, roboto-fallback, var(--body-font-family);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 24px;
+  color: rgb(57 57 57);
+  appearance: none;
+  transition: box-shadow 0.15s ease-in-out;
+}
+
+.hero-job-search:not(.light) .hero-job-search-form input::placeholder,
+.hero-job-search.light .hero-job-search-form input::placeholder {
+  color: rgb(57 57 57);
+  opacity: 0.8;
+}
+
+.hero-job-search:not(.light) .hero-job-search-form input:focus,
+.hero-job-search.light .hero-job-search-form input:focus {
+  border-color: rgb(0 131 172);
+  box-shadow: rgb(13 110 253 / 25%) 0 0 0 4px;
+}
+
+.hero-job-search:not(.light) .hero-job-search-submit,
+.hero-job-search.light .hero-job-search-submit {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 1 1 100%;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  margin: 16px 0 0;
+  padding: 0 32px;
+  border: 1px solid rgb(26 69 215);
+  border-radius: 30px;
+  outline: 3px none rgb(255 255 255);
+  background-color: rgb(26 69 215);
+  font-family: Roboto, roboto-fallback, var(--body-font-family);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 22.5px;
+  color: rgb(255 255 255);
+  transition: all 0.15s ease;
+}
+
+.hero-job-search:not(.light) .hero-job-search-submit::after,
+.hero-job-search.light .hero-job-search-submit::after {
+  content: "";
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  margin-left: 8px;
+  background-color: currentcolor;
+  mask: url("../../icons/search.svg") center / contain no-repeat;
+}
+
+.hero-job-search:not(.light) .hero-job-search-submit:hover,
+.hero-job-search.light .hero-job-search-submit:hover {
+  border-color: rgb(255 255 255);
+  background-color: rgb(14 47 149);
+}
+
+.hero-job-search:not(.light) .hero-job-search-submit:focus-visible,
+.hero-job-search.light .hero-job-search-submit:focus-visible {
+  outline: 2px solid rgb(0 0 0);
+}
+
+/* light look: solid blue band, white heading, search box beside it on desktop */
+.hero-job-search.light {
+  background-color: rgb(26 69 215);
+  color: rgb(255 255 255);
+}
+
+.hero-job-search.light .hero-job-search-inner {
+  width: 100%;
+  max-width: 1340px;
+  gap: 24px;
+  padding: 32px 16px;
+}
+
+.hero-job-search.light .hero-job-search-content h1 {
+  margin: 0;
+  font-family: "Nouvelle Grotesk", var(--heading-font-family);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 30.8px;
+  letter-spacing: -0.84px;
+  color: rgb(255 255 255);
+}
+
+/* the widget box stays white on the blue band, so the stacked button stays visible */
+.hero-job-search.light .hero-job-search-form {
+  max-width: none;
+  padding: 8px;
+  border: 1px solid rgb(189 189 189);
+  background-color: rgb(255 255 255);
+}
+
+.hero-job-search.light .hero-job-search-form::before {
+  top: 16px;
+  left: 16px;
+}
+
+@media (width >= 900px) {
+  /* default: full-bleed image with content and search overlaid on the left */
+  .hero-job-search:not(.light) .hero-job-search-media,
+  .hero-job-search:not(.light) .hero-job-search-inner {
+    grid-area: 1 / 1;
+  }
+
+  .hero-job-search:not(.light) .hero-job-search-media {
+    z-index: -1;
+  }
+
+  .hero-job-search:not(.light) .hero-job-search-media img {
+    height: 380px;
+  }
+
+  .hero-job-search:not(.light) .hero-job-search-content h1 {
+    padding-bottom: 32px;
+    font-size: 48px;
+    line-height: 52.8px;
+    letter-spacing: -1.44px;
+  }
+
+  .hero-job-search:not(.light) .hero-job-search-content p {
+    font-size: 22px;
+    line-height: 28.6px;
+    letter-spacing: -0.22px;
+  }
+
+  .hero-job-search:not(.light, .no-image) .hero-job-search-content h1,
+  .hero-job-search:not(.light, .no-image) .hero-job-search-content p {
+    color: rgb(255 255 255);
+  }
+
+  .hero-job-search:not(.light) .hero-job-search-form,
+  .hero-job-search.light .hero-job-search-form {
+    flex-wrap: nowrap;
+    padding: 8px;
+    border: 1px solid rgb(189 189 189);
+    font-size: 16px;
+    line-height: 24px;
+    background-color: rgb(255 255 255);
+  }
+
+  .hero-job-search:not(.light) .hero-job-search-form::before,
+  .hero-job-search.light .hero-job-search-form::before {
+    top: 16px;
+    left: 16px;
+  }
+
+  .hero-job-search:not(.light) .hero-job-search-form input,
+  .hero-job-search.light .hero-job-search-form input {
+    flex: 1 1 auto;
+    border: 0 solid rgb(0 0 0);
+  }
+
+  .hero-job-search:not(.light) .hero-job-search-submit,
+  .hero-job-search.light .hero-job-search-submit {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+
+  .hero-job-search:not(.light, .no-image) .hero-job-search-inner {
+    justify-content: center;
+    padding: 0 32px;
+  }
+
+  .hero-job-search:not(.no-image) .hero-job-search-content,
+  .hero-job-search:not(.no-image) .hero-job-search-search {
+    max-width: 50%;
+  }
+
+  .hero-job-search:not(.no-image) .hero-job-search-search .hero-job-search-form {
+    max-width: none;
+  }
+
+  /* light: compact bar, heading left and search right */
+  .hero-job-search.light:not(.no-image) .hero-job-search-media {
+    position: absolute;
+    inset: 0 0 0 50%;
+    z-index: -1;
+  }
+
+  .hero-job-search.light .hero-job-search-media img {
+    max-height: none;
+  }
+
+  .hero-job-search.light .hero-job-search-inner {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+    min-height: 0;
+    padding: 15px 32px;
+  }
+
+  .hero-job-search.light .hero-job-search-content h1 {
+    font-size: 48px;
+    line-height: 52.8px;
+    letter-spacing: -1.44px;
+  }
+
+  .hero-job-search.light .hero-job-search-search {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .hero-job-search.light:not(.no-image) .hero-job-search-content,
+  .hero-job-search.light:not(.no-image) .hero-job-search-search {
+    max-width: none;
+  }
+}

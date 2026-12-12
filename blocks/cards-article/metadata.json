@@ -1,0 +1,33 @@
+{
+  "variantName": "cards-article",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "text + heading + link",
+    "purpose": "paginated grid of Progress Report article teasers with square photo, optional category, headline link and date or summary"
+  },
+  "contentPattern": {
+    "structure": "One row per card. Cell 1: image. Cell 2: optional category paragraph, headline (heading, usually linked to the article), then a date or short summary paragraph"
+  },
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    },
+    {
+      "class": "dark",
+      "label": "Dark"
+    }
+  ],
+  "memberVariantIds": [
+    "v_f71e3e28f24e",
+    "v_1756a33758fa",
+    "v_db97838c036b-1"
+  ],
+  "usage": "Default: four-column article grid (headline + date). alt: two-column grid with a category label above the headline. dark: three-column grid on a dark background with headline + summary.",
+  "reuseGuidance": "Use for lists of editorial article teasers with an image. Use cards-teaser for text-first promo cards and cards-news for a featured-plus-list news layout."
+}

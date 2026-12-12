@@ -1,0 +1,358 @@
+/* form: Marketo-style lead form (default look) */
+.form {
+  color: rgb(30 30 30);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.form .form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* free content rows (heading, intro, notes) */
+.form .form-content h2 {
+  margin: 10px 0 30px;
+  color: rgb(30 30 30);
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 30px;
+}
+
+.form .form-content p {
+  margin: 20px 0;
+  color: rgb(30 30 30);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.form a:any-link {
+  color: rgb(0 82 147);
+  text-decoration: none;
+}
+
+/* fields */
+.form .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 19px;
+}
+
+.form .form-label {
+  display: block;
+  margin: 0 0 1px;
+  padding: 3px 0 0;
+  color: rgb(30 30 30);
+  font-family: theSans, Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  text-align: left;
+}
+
+.form .form-label a:any-link {
+  font-size: 14px;
+}
+
+.form .form-required {
+  margin-inline-end: 2px;
+}
+
+.form input:not([type="checkbox"], [type="radio"]),
+.form select,
+.form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 400px;
+  height: 41px;
+  margin: 0;
+  padding: 0 8px;
+  border: 1px solid rgb(226 226 226);
+  border-radius: 0;
+  background-color: rgb(255 255 255);
+  color: rgb(30 30 30);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.form select {
+  height: 34px;
+  padding: 0 4px;
+  font-weight: 700;
+}
+
+.form textarea {
+  height: auto;
+  min-height: 112px;
+  padding: 8px;
+  resize: vertical;
+}
+
+/* radio / checkbox groups */
+.form .form-choice-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form .form-choice-group legend {
+  margin: 0;
+}
+
+.form .form-choice {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: theSans, Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.form .form-choice input {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  margin: 0;
+}
+
+/* single consent checkbox rows */
+.form .form-field-consent,
+.form .form-field-checkbox {
+  box-sizing: border-box;
+  flex-direction: row;
+  align-items: flex-start;
+  column-gap: 10px;
+  min-height: 45px;
+  padding-top: 2px;
+}
+
+.form .form-field-consent input,
+.form .form-field-checkbox input {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  margin: 5px 0 0;
+}
+
+.form .form-field-consent .form-label,
+.form .form-field-checkbox .form-label {
+  margin: 0;
+  padding: 0;
+}
+
+.form .form-field-consent:has(+ .form-field-submit),
+.form .form-field-checkbox:has(+ .form-field-submit) {
+  min-height: 0;
+  margin-bottom: 21px;
+}
+
+/* submit */
+.form .form-field-submit {
+  align-items: flex-start;
+  margin-bottom: 0;
+}
+
+.form .form-field-submit button.button {
+  margin: 0;
+  padding: 10.5px 21px;
+  border: 1px solid rgb(0 82 147);
+  border-radius: 0;
+  background-color: rgb(0 82 147 / 80%);
+  color: rgb(255 255 255);
+  font-family: theSans, Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  letter-spacing: 0.14px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.form .form-field-submit button.button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+/* source: focused text fields grey their text; a visible outline is kept for keyboard users */
+.form input:not([type="checkbox"], [type="radio"]):focus-visible,
+.form textarea:focus-visible {
+  color: rgb(153 153 153);
+  outline: 1px solid rgb(0 82 147);
+}
+
+.form select:focus-visible {
+  outline: 1px solid rgb(0 82 147);
+}
+
+.form .form-error {
+  margin: 8px 0 0;
+}
+
+.form .form-confirmation:focus {
+  outline: none;
+}
+
+@media (width >= 900px) {
+  .form .form-field-consent,
+  .form .form-field-checkbox {
+    column-gap: 21px;
+  }
+}
+
+/* alt: centered contact form (Salesforce web-to-case) with full-width fields */
+.form.alt .form-body {
+  box-sizing: border-box;
+  max-width: 752px;
+  margin-inline: auto;
+  padding-top: 16px;
+}
+
+.form.alt .form-field {
+  margin-bottom: 16px;
+}
+
+.form.alt .form-field-textarea {
+  margin-bottom: 19px;
+}
+
+.form.alt .form-field-submit {
+  margin: 36px 0 0;
+}
+
+.form.alt .form-label {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-self: flex-start;
+  margin: 0 0 3px;
+  padding: 0;
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  line-height: 16.8px;
+}
+
+.form.alt .form-required {
+  margin: 0;
+}
+
+.form.alt :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  max-width: none;
+  height: 49px;
+  padding: 0 15px;
+  border: 1px solid rgb(204 204 204);
+}
+
+.form.alt select {
+  height: 53px;
+  padding: 0 30px;
+  border-width: 2px;
+  font-weight: 400;
+}
+
+.form.alt textarea {
+  height: 106px;
+  min-height: 106px;
+  padding: 18px 15px 12px;
+}
+
+.form.alt .form-content p {
+  margin: 0;
+}
+
+.form.alt :is(input:not([type="checkbox"], [type="radio"]), select, textarea):focus-visible {
+  color: rgb(30 30 30);
+  outline: revert;
+}
+
+.form.alt a:any-link {
+  transition: color 0.2s ease;
+}
+
+.form.alt a:any-link:hover {
+  color: rgb(76 134 179);
+  text-decoration: none;
+}
+
+.form.alt a:any-link:focus-visible {
+  color: rgb(42 100 150);
+}
+
+.form.alt .form-field-submit button.button {
+  padding: 10.5px 21px;
+  border-color: rgb(204 204 204);
+  background-color: rgb(0 82 147 / 70%);
+  background-image: linear-gradient(160deg, rgb(255 255 255 / 58%) 0%, rgb(255 255 255 / 10%) 60%, transparent 60%);
+  line-height: 18px;
+  letter-spacing: normal;
+}
+
+/* alt-2: subscription centre with bold labels, radio groups and a divider before the notice */
+.form.alt-2 .form-label {
+  font-weight: 700;
+}
+
+.form.alt-2 .form-content {
+  padding: 12px 0 7px;
+}
+
+.form.alt-2 .form-content:has(+ .form-field-submit) {
+  padding-bottom: 32px;
+}
+
+.form.alt-2 .form-content p {
+  margin: 12px 0;
+  color: rgb(51 51 51);
+  font-family: theSans, Arial, Helvetica, sans-serif;
+}
+
+.form.alt-2 .form-content strong {
+  font-weight: 400;
+}
+
+.form.alt-2 .form-field-consent,
+.form.alt-2 .form-field-checkbox {
+  min-height: 61px;
+  border-bottom: 1px solid rgb(204 204 204);
+}
+
+/* blue: centered boxed form with a centered heading */
+.form.blue .form-body {
+  box-sizing: border-box;
+  max-width: 400px;
+  margin-inline: auto;
+  padding: 24px;
+  border-radius: 8px;
+}
+
+.form.blue .form-fields {
+  gap: 12px;
+}
+
+.form.blue .form-field {
+  margin-bottom: 0;
+}
+
+.form.blue :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  max-width: none;
+}
+
+.form.blue .form-content :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: 0;
+  text-align: center;
+}
+
+.form.blue .form-field:not(.form-field-consent, .form-field-checkbox) .form-label {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.form.blue .form-field-submit {
+  align-items: stretch;
+}

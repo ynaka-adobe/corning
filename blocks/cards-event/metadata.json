@@ -1,0 +1,22 @@
+{
+  "variantName": "cards-event",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "list + heading + link + button",
+    "purpose": "grid of upcoming trade-show/event cards with a date banner, event name, description and Learn More link"
+  },
+  "contentPattern": {
+    "structure": "One row per event. Cell 1: date banner (date as heading, e.g. \"May 24\", then venue and city/country paragraphs). Cell 2: event title (heading), description paragraph, and a Learn More link paragraph"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_c167d63b9a48"
+  ],
+  "usage": "Event listing grid; up to four cards per row on desktop.",
+  "reuseGuidance": "Use for dated events or trade shows. For generic promo cards use cards-teaser."
+}

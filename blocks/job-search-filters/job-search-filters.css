@@ -1,0 +1,176 @@
+/* job-search-filters: Phenom facet accordion (source: careers/locations "Filters" column) */
+.job-search-filters {
+  font-family: Roboto, roboto-fallback, var(--body-font-family);
+  color: rgb(33 37 41);
+}
+
+.job-search-filters .job-search-filters-group {
+  border-bottom: 1px solid rgb(189 189 189);
+}
+
+.job-search-filters .job-search-filters-heading {
+  margin: 0;
+  font-size: inherit;
+}
+
+.job-search-filters .job-search-filters-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding: 16px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: rgb(33 37 41);
+  font-family: "Nouvelle Grotesk", var(--heading-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 32px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.job-search-filters .job-search-filters-toggle[aria-expanded="true"] {
+  padding-bottom: 8px;
+}
+
+.job-search-filters .job-search-filters-toggle:focus-visible {
+  outline: 2px solid rgb(0 0 0);
+  outline-offset: 2px;
+}
+
+.job-search-filters .job-search-filters-toggle-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: rgb(0 0 0);
+}
+
+.job-search-filters .job-search-filters-toggle-icon::before,
+.job-search-filters .job-search-filters-toggle-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: currentcolor;
+  transform: translateY(-50%);
+}
+
+.job-search-filters .job-search-filters-toggle-icon::after {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.job-search-filters .job-search-filters-toggle[aria-expanded="true"] .job-search-filters-toggle-icon::after {
+  display: none;
+}
+
+.job-search-filters .job-search-filters-panel[hidden] {
+  display: none;
+}
+
+/* "Search in …" box with a search icon on the right */
+.job-search-filters .job-search-filters-search {
+  position: relative;
+}
+
+.job-search-filters .job-search-filters-search::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 20px;
+  height: 20px;
+  background-color: rgb(198 198 198);
+  mask: url("../../icons/search.svg") center / contain no-repeat;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.job-search-filters .job-search-filters-search input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  padding: 0 40px 0 20px;
+  border: 1px solid rgb(189 189 189);
+  border-radius: 0;
+  background: rgb(255 255 255);
+  font-family: Roboto, roboto-fallback, var(--body-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  color: rgb(33 37 41);
+  appearance: none;
+}
+
+.job-search-filters .job-search-filters-search input::placeholder {
+  color: rgb(33 37 41);
+  opacity: 1;
+}
+
+/* option list scrolls inside a 320px box */
+.job-search-filters .job-search-filters-options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 320px;
+  min-height: 20px;
+  margin: 16px 0 24px;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.job-search-filters .job-search-filters-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 25px;
+  color: rgb(33 37 41);
+}
+
+.job-search-filters .job-search-filters-option[hidden] {
+  display: none;
+}
+
+.job-search-filters .job-search-filters-option input {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 1px solid rgb(233 233 233);
+  border-radius: 0;
+  background: rgb(255 255 255) center / 10px 10px no-repeat;
+  appearance: none;
+  cursor: pointer;
+}
+
+.job-search-filters .job-search-filters-option input:checked {
+  border-color: rgb(26 69 215);
+  background-color: rgb(26 69 215);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2 4 7.5l4.5-5' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+
+.job-search-filters .job-search-filters-option input:focus-visible {
+  outline: 2px solid rgb(0 0 0);
+  outline-offset: 2px;
+}
+
+.job-search-filters .job-search-filters-option label {
+  cursor: pointer;
+}
+
+.job-search-filters .job-search-filters-search input:focus {
+  border-color: rgb(0 131 172);
+  outline: none;
+  box-shadow: rgb(13 110 253 / 25%) 0 0 0 4px;
+}

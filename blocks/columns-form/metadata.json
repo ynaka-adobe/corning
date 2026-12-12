@@ -1,0 +1,31 @@
+{
+  "variantName": "columns-form",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "content teaser (optional image, intro text and bullet list) beside a lead-capture form",
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "text + field + link + button"
+  },
+  "contentPattern": {
+    "structure": "one row with 2-3 cells: [optional image cell] | text cell (heading, paragraphs, list) | form cell (a single link to a same-site fragment path that holds the form, or inline content such as a 'form unavailable' message). The form cell is the cell containing a form, else the fragment-link-only cell, else the last cell. Empty cells act as layout spacers on desktop.",
+    "rows": "1 (additional rows repeat the same layout)",
+    "cells": ["image (optional)", "text", "form"]
+  },
+  "options": [
+    { "class": "light", "label": "Light" }
+  ],
+  "memberVariantIds": [
+    "v_abb7131fb404-1",
+    "v_abb7131fb404-3",
+    "v_abb7131fb404-2",
+    "v_abb7131fb404-4",
+    "v_abb7131fb404-5",
+    "v_abb7131fb404-6"
+  ],
+  "usage": "Download/registration/subscription landing pages where marketing copy sits next to a lead-capture form (blog subscription, e-book download, poster request, webform pages).",
+  "reuseGuidance": "Use for any two- or three-column layout whose last (or form-bearing) column is a form. Author the form in a fragment and link to it from the form cell; the form itself is rendered by whatever block lives in that fragment (e.g. a form block). Add 'light' when the form column is a light panel such as an unavailable-form notice."
+}

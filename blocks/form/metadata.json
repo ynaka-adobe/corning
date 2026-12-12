@@ -1,0 +1,38 @@
+{
+  "variantName": "form",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "large",
+    "structure": "heading + text + button",
+    "purpose": "Lead-generation / request / sign-up form (contact sales, request demo, download guide, job alert, printed brochure)"
+  },
+  "contentPattern": {
+    "structure": "one row per field: Label (rich text; leading/trailing * = required) | type (text, email, tel, number, date, url, textarea, select, checkboxes, radio, consent, hidden, submit) | options (list or comma separated) or placeholder | optional \"required\". Single-cell rows are free content (heading/intro/note) kept in order. Optional \"action\" row with a link = POST endpoint (JSON); optional \"confirmation\" row = thank-you text. Alternatively a single link to a same-origin .json form definition"
+  },
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    },
+    {
+      "class": "alt-2",
+      "label": "Alt 2"
+    },
+    {
+      "class": "blue",
+      "label": "Blue"
+    }
+  ],
+  "memberVariantIds": [
+    "v_adb3c93e04c5",
+    "v_9feaa60d8a26",
+    "v_d7f46d9bf9cd",
+    "v_d0b688a3a55d-2"
+  ],
+  "usage": "Use for any authored form. Default: stacked fields at a fixed width; alt: compact job-alert style (inline select, full-width button); alt-2: full-width stacked fields with separated consent rows; blue: centered boxed card with centered heading.",
+  "reuseGuidance": "Reuse for all site forms; add new field types in decorate rather than forking. Without an action row the form validates and shows the confirmation only (no data is sent)."
+}

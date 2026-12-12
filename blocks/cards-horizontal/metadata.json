@@ -1,0 +1,35 @@
+{
+  "variantName": "cards-horizontal",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + text",
+    "purpose": "bordered horizontal cards with an image on the left and a linked title plus short text on the right, laid out in one or two columns"
+  },
+  "contentPattern": {
+    "structure": "Optional first row: one cell with only a heading (block title). Then one row per card. Cell 1: image (may be left empty). Cell 2: linked title (heading) and description/meta paragraphs"
+  },
+  "options": [
+    {
+      "class": "grey",
+      "label": "Grey"
+    },
+    {
+      "class": "heading-left",
+      "label": "Heading Left"
+    }
+  ],
+  "memberVariantIds": [
+    "v_9f616c2f49ef",
+    "v_a397ef3408dc",
+    "v_f8162de1e938",
+    "v_19fe51ff5255-2",
+    "v_55803723f9a4-6"
+  ],
+  "usage": "Default: horizontal image-left cards; a single card spans full width, several cards flow into two columns on wide screens. grey: compact cards with a small square logo/thumbnail (e.g. job categories). heading-left: block heading in a left column, cards stacked in the right column.",
+  "reuseGuidance": "Use for resource/link lists that pair a thumbnail with a title and blurb side by side. Use cards-teaser for vertical text cards."
+}

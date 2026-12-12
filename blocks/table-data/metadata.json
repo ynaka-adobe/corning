@@ -1,0 +1,38 @@
+{
+  "variantName": "table-data",
+  "baseBlock": "table",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "table"
+  },
+  "contentPattern": {
+    "structure": "one row per table row, one cell per column; the first multi-cell row is the header. Single-cell rows (intro text, headings, images, footnotes) are rendered above the table if they precede it, below otherwise",
+    "rows": "repeating (header row + data rows, optional single-cell note rows)",
+    "cells": [
+      "column 1 (row label)",
+      "column 2..n (values)"
+    ]
+  },
+  "options": [
+    {
+      "class": "shadow",
+      "label": "Shadow"
+    },
+    {
+      "class": "shadow-2",
+      "label": "Shadow 2"
+    }
+  ],
+  "memberVariantIds": [
+    "v_19fe51ff5255",
+    "v_74ba1bdde54e",
+    "v_a76e83b6109c",
+    "v_a76e83b6109c-1"
+  ],
+  "usage": "Financial highlights in annual reports and product specification/comparison tables on life-sciences product pages.",
+  "reuseGuidance": "Use for tabular data. Use shadow for a boxed spec table with intro text, shadow-2 for a boxed table with descriptive (left-aligned) text cells."
+}

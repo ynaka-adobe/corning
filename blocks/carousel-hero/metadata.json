@@ -1,0 +1,59 @@
+{
+  "variantName": "carousel-hero",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "image + heading + text + link + button + list",
+    "purpose": "rotating hero, gallery and testimonial slides"
+  },
+  "contentPattern": {
+    "structure": "One row per slide. Cell 1: image (background, product shot, or portrait). Cell 2: optional eyebrow paragraph, heading, body text, CTA link(s). Single-cell rows are image-only (picture) or content-only"
+  },
+  "options": [
+    {
+      "class": "thumbnails",
+      "label": "Thumbnails"
+    },
+    {
+      "class": "product-image",
+      "label": "Product Image"
+    },
+    {
+      "class": "image-left",
+      "label": "Image Left"
+    },
+    {
+      "class": "dark",
+      "label": "Dark"
+    },
+    {
+      "class": "dark-grey",
+      "label": "Dark Grey"
+    },
+    {
+      "class": "grey-light-image",
+      "label": "Grey Light Image"
+    },
+    {
+      "class": "grey-image",
+      "label": "Grey Image"
+    }
+  ],
+  "memberVariantIds": [
+    "v_e00fe22f76ae",
+    "v_272c0316ad11",
+    "v_d0b688a3a55d",
+    "v_272c0316ad11-2",
+    "v_7b20f3f8ee6f",
+    "v_9aa195e68f59-2",
+    "v_0a552c6d5752-1",
+    "v_9aa195e68f59-1",
+    "v_a06a9b253c1d-3"
+  ],
+  "usage": "Rotating hero/feature slides: full-bleed photo slides with heading, text and CTA (default, product-image, dark, dark-grey, grey-light-image, grey-image), image galleries with captions and a thumbnail rail (thumbnails), and testimonial slides with portrait left and text right plus arrow controls (image-left).",
+  "reuseGuidance": "Use for any multi-slide hero or gallery. Pick a colour option to match the slide background (dark = left-aligned light text; dark-grey/grey-image = dark text; grey-light-image = white-to-grey gradient). Use thumbnails for news image galleries and image-left for testimonial carousels. For a single static hero use hero."
+}

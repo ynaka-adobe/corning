@@ -1,0 +1,153 @@
+/* hero-investor: values from the source banner computed styles (desktop 1440 / mobile 375) */
+
+/* full-bleed: release the section's 1200px content column */
+main .section > .hero-investor-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+/* ---------- base (mobile) ---------- */
+.hero-investor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 384px;
+  overflow: hidden;
+  isolation: isolate;
+  color: rgb(30 30 30);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.hero-investor .hero-investor-media picture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero-investor .hero-investor-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-investor .hero-investor-title {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 24px;
+  color: rgb(255 255 255);
+  text-align: center;
+}
+
+.hero-investor .hero-investor-title h1 {
+  display: inline-block;
+  margin: 0;
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 41px;
+  text-transform: capitalize;
+  color: rgb(255 255 255);
+}
+
+.hero-investor .hero-investor-title p {
+  margin: 0;
+}
+
+.hero-investor .hero-investor-title a:any-link {
+  color: inherit;
+}
+
+.hero-investor.no-image .hero-investor-title,
+.hero-investor.no-image .hero-investor-title h1 {
+  color: var(--text-color);
+}
+
+/* the source hides the stock quote strip on small screens */
+.hero-investor .hero-investor-quote {
+  display: none;
+}
+
+/* ---------- desktop ---------- */
+@media (width >= 900px) {
+  .hero-investor {
+    min-height: 360px;
+  }
+
+  .hero-investor .hero-investor-title {
+    padding: 0 max(32px, calc((100% - 1180px) / 2));
+    text-align: left;
+  }
+
+  /* translucent quote strip pinned to the bottom of the banner */
+  .hero-investor .hero-investor-quote {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0 24px;
+    padding: 11.5px 0;
+    background-color: rgb(0 0 0 / 40%);
+    color: rgb(255 255 255);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+  }
+
+  .hero-investor .hero-investor-quote-item {
+    white-space: nowrap;
+  }
+
+  .hero-investor .hero-investor-quote-item p {
+    display: inline;
+    margin: 0;
+  }
+
+  .hero-investor a.hero-investor-quote:any-link,
+  .hero-investor .hero-investor-quote a:any-link {
+    color: rgb(255 255 255);
+    font-size: 16px;
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .hero-investor a.hero-investor-quote:hover,
+  .hero-investor .hero-investor-quote a:hover {
+    color: rgb(255 255 255);
+    text-decoration: none;
+  }
+
+  .hero-investor a.hero-investor-quote:focus-visible,
+  .hero-investor .hero-investor-quote a:focus-visible {
+    outline: 2px solid rgb(255 255 255);
+    box-shadow: rgb(255 255 255) 0 0 0 2px;
+  }
+
+  /* price: large bold figure with currency sign */
+  .hero-investor .hero-investor-quote-item:nth-child(2) {
+    font-family: theSansBold, Arial, Helvetica, sans-serif;
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .hero-investor .hero-investor-quote-item:nth-child(2)::before {
+    content: "$";
+  }
+
+  /* vertical dividers after the price and after the delay note */
+  .hero-investor .hero-investor-quote-item:nth-child(2),
+  .hero-investor .hero-investor-quote-item:nth-child(4) {
+    padding-right: 24px;
+    border-right: 1px solid rgb(255 255 255 / 60%);
+  }
+
+  /* delay / timestamp note */
+  .hero-investor .hero-investor-quote-item:nth-child(4) {
+    font-size: 12px;
+    line-height: 14px;
+  }
+}

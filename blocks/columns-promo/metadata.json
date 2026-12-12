@@ -1,0 +1,34 @@
+{
+  "variantName": "columns-promo",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "side-by-side promo columns (heading, short text and a call-to-action link), optionally as image cards, shadowed link-list cards, banner-header event cards, or grey link lists",
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + link"
+  },
+  "contentPattern": {
+    "structure": "one row with 2-4 cells, one promo per cell. Each cell: heading, optional text, link(s)/button. 'image': heading, then an image, then overlay text (heading, subtitle) and a button. 'shadow': heading plus a list or paragraphs of links (rendered as boxed link rows). 'shadow-blue': banner header content (date heading + location text, or a list) before the title heading, then text and a link. 'grey': eyebrow heading, title and lists of links. A cell holding only an image renders as an image column; empty cells are desktop spacers.",
+    "rows": "1 (additional rows repeat the grid)",
+    "cells": ["promo", "promo", "promo (optional)", "promo (optional)"]
+  },
+  "options": [
+    { "class": "shadow-blue", "label": "Shadow Blue" },
+    { "class": "image", "label": "Image" },
+    { "class": "shadow", "label": "Shadow" },
+    { "class": "grey", "label": "Grey" }
+  ],
+  "memberVariantIds": [
+    "v_34d05c373b9d",
+    "v_c167d63b9a48-1",
+    "v_24bc6b071ace-4",
+    "v_9e6172c88764",
+    "v_0af3ae9783d9-6",
+    "v_34d05c373b9d-1"
+  ],
+  "usage": "Careers promos (Explore Careers / Meet an employee), event cards with date banners, support link-hub cards, and resource link lists.",
+  "reuseGuidance": "Use for 2-4 equal promo columns whose cells each hold a self-contained heading + text + CTA. Pick 'image' when each promo is an image card with overlaid text, 'shadow' for elevated link-list cards, 'shadow-blue' for event cards with a date banner, 'grey' for link lists on a grey band. Use the plain columns block for generic text/image splits."
+}

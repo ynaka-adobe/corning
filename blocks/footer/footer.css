@@ -1,20 +1,235 @@
+/*
+ * Footer - styles the footer fragment (content/footer.plain.html), which renders a
+ * footer-links block: row 1 = link columns (h3 + ul per cell), row 2 = legal links + copyright.
+ * Values from the source footer (www.corning.com) computed styles.
+ * Overrides are scoped under `footer .footer` so they win over blocks/footer-links/footer-links.css.
+ */
+
+/* row 1 and row 2 selectors target different elements, so specificity order does not matter */
+/* stylelint-disable no-descending-specificity */
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  --footer-brand-color: rgb(0 82 147);
+  --footer-link-color: #333;
+  --footer-legal-color: #999;
+  --footer-font-family: arial, helvetica, sans-serif;
+
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--footer-font-family);
+  font-size: 16px;
+  line-height: 24px;
 }
 
 footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
 }
 
 footer .footer p {
   margin: 0;
 }
 
+footer .footer .footer-links {
+  background: transparent;
+  color: var(--text-color);
+  font-family: var(--footer-font-family);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* links: #333, no underline, brand blue on hover (source: color 0.2s transition) */
+footer .footer .footer-links a:any-link {
+  color: var(--footer-link-color);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+
+footer .footer .footer-links a:hover {
+  color: var(--footer-brand-color);
+  text-decoration: none;
+}
+
+footer .footer .footer-links a:focus-visible {
+  outline: 2px solid var(--footer-brand-color);
+  outline-offset: 2px;
+}
+
+/* Row 1: link columns. Mobile shows the column headings in one centred row */
+footer .footer .footer-links > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+  max-width: none;
+  margin: 0;
+  padding: 31px 0 0;
+}
+
+footer .footer .footer-links > div:first-child > div {
+  padding: 0 10px;
+}
+
+/* "Our Company" column and the link lists are desktop-only on the source */
+footer .footer .footer-links > div:first-child > div:first-child,
+footer .footer .footer-links > div:first-child ul {
+  display: none;
+}
+
+footer .footer .footer-links h3 {
+  margin: 0;
+  color: var(--text-color);
+  font-family: var(--footer-font-family);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+footer .footer .footer-links h3 a:any-link {
+  color: var(--footer-link-color);
+  line-height: 40px;
+}
+
+footer .footer .footer-links ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+footer .footer .footer-links ul li {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+footer .footer .footer-links ul li a:any-link {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Row 2: legal links + copyright, centred */
+footer .footer .footer-links > div:last-child {
+  display: block;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 80px;
+  border-top: 0;
+  text-align: center;
+}
+
+footer .footer .footer-links > div:last-child > div:first-child {
+  display: block;
+  margin: 15px 0 10px;
+  font-size: 16px;
+  line-height: 25.6px;
+  text-align: center;
+}
+
+footer .footer .footer-links > div:last-child > div:first-child p {
+  display: inline-block;
+  margin: 0;
+  font-size: 16px;
+  line-height: 16px;
+}
+
+footer .footer .footer-links > div:last-child > div:first-child a:any-link {
+  padding: 15px 10px;
+  color: var(--footer-legal-color);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+footer .footer .footer-links > div:last-child > div:first-child a:hover {
+  color: var(--footer-brand-color);
+}
+
+footer .footer .footer-links > div:last-child > div:first-child a:focus-visible {
+  outline: 1px dotted var(--footer-brand-color);
+  outline-offset: 3px;
+}
+
+footer .footer .footer-links > div:last-child > div:last-child {
+  color: var(--footer-legal-color);
+  font-size: 11px;
+  line-height: 16.5px;
+  text-align: center;
+}
+
+/* auto-decorated buttons (if any) keep the plain footer link look */
+footer .footer .footer-links .button-wrapper,
+footer .footer .footer-links .button-container {
+  display: inline;
+  margin: 0;
+}
+
+footer .footer .footer-links a.button:any-link {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  white-space: normal;
+}
+
 @media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+  /* Row 1: four equal columns in a 1170px container (15px gutters) */
+  footer .footer .footer-links > div:first-child {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 1170px;
+    margin: 0 auto;
+    padding: 31px 15px 0;
+    box-sizing: border-box;
+  }
+
+  footer .footer .footer-links > div:first-child > div {
+    display: block;
+    padding: 0 15px;
+  }
+
+  footer .footer .footer-links > div:first-child > div:first-child {
+    display: block;
+    padding-left: 0;
+  }
+
+  footer .footer .footer-links > div:first-child > div:last-child {
+    padding-right: 0;
+  }
+
+  footer .footer .footer-links > div:first-child ul {
+    display: block;
+  }
+
+  footer .footer .footer-links h3 {
+    margin: 0 0 10px;
+    line-height: 30px;
+  }
+
+  footer .footer .footer-links h3 a:any-link {
+    line-height: 30px;
+  }
+
+  /* Row 2 */
+  footer .footer .footer-links > div:last-child {
+    max-width: 1170px;
+    margin: 0 auto;
+    padding: 0 15px 20px;
+    box-sizing: border-box;
+  }
+
+  footer .footer .footer-links > div:last-child > div:first-child {
+    margin: 70px 0 10px;
+  }
+
+  footer .footer .footer-links > div:last-child > div:first-child p {
+    margin: 0 15px;
+  }
+
+  footer .footer .footer-links > div:last-child > div:first-child a:any-link {
+    padding: 0 10px;
+    font-size: 12px;
   }
 }

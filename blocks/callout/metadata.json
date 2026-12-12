@@ -1,0 +1,29 @@
+{
+  "variantName": "callout",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + link + text",
+    "purpose": "single highlighted box with a heading, short text and an optional link, usually placed beside other content"
+  },
+  "contentPattern": {
+    "structure": "one or more rows; a cell holding only an image becomes the callout image, all other cells (heading, text, link) form the body in authored order"
+  },
+  "options": [
+    { "class": "notice", "label": "Notice" },
+    { "class": "dark", "label": "Dark" },
+    { "class": "blue", "label": "Blue" }
+  ],
+  "memberVariantIds": [
+    "v_416c65e5d84d",
+    "v_8c0dc97ca6a6",
+    "v_db97838c036b",
+    "v_34f59354f56e"
+  ],
+  "usage": "Bordered text box (e.g. Explore Our Timeline) in a column next to other content; slim notice strips (e.g. a month label); image banners with a dark title panel; promo boxes with image, heading, text and Learn More link.",
+  "reuseGuidance": "Default: bordered box with heading, text and link. notice: one-line grey strip. dark: image as background with a translucent dark panel holding the heading/text. blue: coloured box with image on top followed by heading, text and link."
+}

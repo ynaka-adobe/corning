@@ -1,4 +1,3 @@
-import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 
 // media query match that indicates mobile/tablet width
@@ -76,7 +75,8 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
   const button = nav.querySelector('.nav-hamburger button');
   document.body.style.overflowY = (expanded || isDesktop.matches) ? '' : 'hidden';
   nav.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-  toggleAllNavSections(navSections, expanded || isDesktop.matches ? 'false' : 'true');
+  // dropdowns start collapsed on every viewport (mobile uses an accordion, as on the source)
+  toggleAllNavSections(navSections, 'false');
   button.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
   // enable nav dropdown keyboard accessibility
   if (navSections) {
@@ -113,10 +113,10 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
  * @param {Element} block The header block element
  */
 export default async function decorate(block) {
-  // load nav as fragment
-  const navMeta = getMetadata('nav');
-  const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
-  const fragment = await loadFragment(navPath);
+  // load nav as fragment, metadata-independent: /content first (local preview), then the site
+  // root (Document Authoring / Edge Delivery)
+  const fragment = (await loadFragment('/content/nav')) || (await loadFragment('/nav'));
+  if (!fragment) return;
 
   // decorate nav DOM
   block.textContent = '';
@@ -137,14 +137,32 @@ export default async function decorate(block) {
     brandLink.closest('.button-container').className = '';
   }
 
+  // the source logo overlays a wordmark on the glass mark; derive it from the authored alt text
+  const brandImg = navBrand.querySelector('img');
+  const brandAnchor = navBrand.querySelector('a');
+  if (brandImg && brandImg.alt && brandAnchor) {
+    const wordmark = document.createElement('span');
+    wordmark.className = 'nav-brand-wordmark';
+    wordmark.setAttribute('aria-hidden', 'true');
+    wordmark.textContent = brandImg.alt;
+    brandAnchor.append(wordmark);
+  }
+
   const navSections = nav.querySelector('.nav-sections');
   if (navSections) {
     navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
       if (navSection.querySelector('ul')) navSection.classList.add('nav-drop');
-      navSection.addEventListener('click', () => {
+      navSection.addEventListener('click', (e) => {
+        const topLink = navSection.querySelector(':scope > a');
+        const isDrop = navSection.classList.contains('nav-drop');
+        // as on the source, a top-level item with a dropdown opens it instead of navigating
+        const onTopLink = isDrop && topLink && topLink.contains(e.target);
+        if (onTopLink) e.preventDefault();
+        const expanded = navSection.getAttribute('aria-expanded') === 'true';
         if (isDesktop.matches) {
-          const expanded = navSection.getAttribute('aria-expanded') === 'true';
           toggleAllNavSections(navSections);
+          navSection.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        } else if (onTopLink) {
           navSection.setAttribute('aria-expanded', expanded ? 'false' : 'true');
         }
       });

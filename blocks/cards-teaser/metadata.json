@@ -1,0 +1,58 @@
+{
+  "variantName": "cards-teaser",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + link + text",
+    "purpose": "bordered promo/teaser cards with heading, short text and a bottom-aligned Learn More / Watch Now link or button, optionally topped by an image"
+  },
+  "contentPattern": {
+    "structure": "One row per card. Cell 1: image (optional; omit or leave empty for text-only cards). Cell 2: heading, one or more text paragraphs, and a link paragraph (bold/italic link renders as a button)"
+  },
+  "options": [
+    {
+      "class": "centered",
+      "label": "Centered"
+    },
+    {
+      "class": "centered-2",
+      "label": "Centered 2"
+    },
+    {
+      "class": "grey",
+      "label": "Grey"
+    },
+    {
+      "class": "light",
+      "label": "Light"
+    },
+    {
+      "class": "dark",
+      "label": "Dark"
+    },
+    {
+      "class": "alt-2",
+      "label": "Alt 2"
+    }
+  ],
+  "memberVariantIds": [
+    "v_10ac2e9ac6d9",
+    "v_f6d76c308b69",
+    "v_0137afe32bd1",
+    "v_c99d832938d3",
+    "v_c7e2321cc048",
+    "v_1fa8aad4aed9",
+    "v_c2703f583a0d",
+    "v_8a1de39c71d1",
+    "v_a819889cd34d",
+    "v_cb68f1740166",
+    "v_dfa81dcea11b",
+    "v_ef8b6b8706f1"
+  ],
+  "usage": "Default: auto-fit grid (typically four text cards per row) with CTA pinned to the card bottom. centered: three image cards with centered text and CTA. centered-2: three image cards, left text, centered button. grey: three text cards for related products. light: two image cards per row. dark: two centered cards with a button CTA on a tinted background. alt-2: borderless two-column list with the heading above the image and a link below.",
+  "reuseGuidance": "Generic promo/teaser card grid. Use cards-article for editorial article listings, cards-horizontal for image-left list cards, cards-event for dated events."
+}

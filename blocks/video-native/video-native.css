@@ -1,0 +1,97 @@
+/* video-native: full-bleed native HTML5 player (source: .video.baseComponent > video.video-playing) */
+
+/* source video component sits outside the 1140px content container, edge to edge */
+main > .section > .video-native-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+/* source: preceding story article.full:last-of-type margin-bottom 50px, nothing below the video */
+.video-native {
+  margin: 50px 0 0;
+}
+
+.video-native .video-native-media {
+  position: relative;
+  width: 100%;
+}
+
+/* source .video-playing: width 100%, intrinsic height, top-down black fade behind the frame */
+.video-native .video-native-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 50%) 0, rgb(0 0 0 / 0%) 100%);
+}
+
+/* poster variant: reserve a 16:9 frame so the poster and play button have a box */
+.video-native .video-native-media:has(.video-native-placeholder) {
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+}
+
+.video-native .video-native-media:has(.video-native-placeholder) video {
+  height: 100%;
+  object-fit: contain;
+}
+
+.video-native .video-native-placeholder {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.video-native .video-native-placeholder picture,
+.video-native .video-native-placeholder img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-native .video-native-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgb(0 0 0 / 60%);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.video-native .video-native-play::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 3px);
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-left: 20px solid #fff;
+  transform: translate(-50%, -50%);
+}
+
+.video-native .video-native-play:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+.video-native .video-native-caption {
+  max-width: 1200px;
+  margin: 12px auto 0;
+  padding: 0 24px;
+}
+
+.video-native .video-native-caption > :first-child {
+  margin-top: 0;
+}
+
+@media (width >= 900px) {
+  .video-native .video-native-caption {
+    padding: 0 32px;
+  }
+}

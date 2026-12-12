@@ -1,0 +1,27 @@
+{
+  "variantName": "video-native",
+  "baseBlock": "video",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "video"
+  },
+  "contentPattern": {
+    "structure": "one row, one cell: a link to the video file (.mp4/.webm), optional poster image, optional title/description text",
+    "rows": "single",
+    "cells": [
+      "video file link",
+      "[optional poster image]",
+      "[optional text]"
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_126a3c7ec99e"
+  ],
+  "usage": "Self-hosted HTML5 video with native controls on product technology pages.",
+  "reuseGuidance": "Use for self-hosted video files that should play in the native browser player. For YouTube/Vimeo use embed-video."
+}

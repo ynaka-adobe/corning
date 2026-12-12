@@ -1,0 +1,523 @@
+/* hero-banner: values from the source banner computed styles (desktop 1440 / mobile 375) */
+
+/* rules are ordered mobile base -> options -> desktop overrides on purpose */
+/* stylelint-disable no-descending-specificity */
+
+/* full-bleed: release the section's 1200px content column */
+main .section > .hero-banner-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+/* ---------- base (mobile): image on top, content stacked below ---------- */
+.hero-banner {
+  position: relative;
+  margin-bottom: 50px;
+  color: var(--text-color);
+  isolation: isolate;
+}
+
+/* text colour on the image: white unless the source marked the text dark */
+.hero-banner.dark-text {
+  --hero-banner-overlay-color: rgb(0 0 0);
+}
+
+.hero-banner .hero-banner-media picture,
+.hero-banner .hero-banner-media img,
+.hero-banner .hero-banner-media video {
+  display: block;
+  width: 100%;
+}
+
+.hero-banner .hero-banner-media img {
+  height: auto;
+}
+
+.hero-banner .hero-banner-inner {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 auto;
+  padding: 37px 45px 31px;
+  text-align: center;
+}
+
+.hero-banner .hero-banner-content {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.hero-banner .hero-banner-content :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 15px;
+  font-family: theSansBold, Helvetica, Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 35px;
+  color: inherit;
+}
+
+.hero-banner .hero-banner-content p {
+  margin: 0 0 15px;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: inherit;
+}
+
+.hero-banner .hero-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.hero-banner .hero-banner-actions p,
+.hero-banner .hero-banner-content .hero-banner-actions p {
+  display: flex;
+  margin: 0;
+}
+
+/* CTA: solid blue on the stacked (mobile) layout */
+main .hero-banner .hero-banner-actions a:any-link,
+main .hero-banner .hero-banner-actions a.button:any-link {
+  display: inline-block;
+  margin: 0;
+  padding: 10.5px 21px;
+  border: 1px solid rgb(0 82 147);
+  border-radius: 0;
+  background-color: rgb(0 82 147 / 80%);
+  font-family: theSansNormal, Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  letter-spacing: 0.14px;
+  color: #fff;
+  text-decoration: none;
+}
+
+main .hero-banner .hero-banner-actions a:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+/* content-only banner */
+.hero-banner.no-image .hero-banner-content {
+  color: var(--text-color);
+}
+
+/* image-only banner: the image defines the height */
+.hero-banner.no-content .hero-banner-media img {
+  height: auto;
+}
+
+/* ---------- overlay layout (shared by desktop, left-cta and video) ---------- */
+.hero-banner.left-cta:not(.no-image, .no-content),
+.hero-banner.video:not(.no-content) {
+  display: grid;
+  grid-template: auto / 100%;
+}
+
+.hero-banner.left-cta:not(.no-image, .no-content) > *,
+.hero-banner.video:not(.no-content) > * {
+  grid-area: 1 / 1;
+}
+
+.hero-banner.left-cta .hero-banner-media,
+.hero-banner.video .hero-banner-media {
+  position: relative;
+  z-index: -1;
+}
+
+.hero-banner.left-cta .hero-banner-media :is(picture, img, video),
+.hero-banner.video .hero-banner-media :is(picture, img, video) {
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-banner.left-cta .hero-banner-inner,
+.hero-banner.video .hero-banner-inner {
+  align-self: center;
+}
+
+/* ---------- left-cta: left text + CTA over the image, all widths ---------- */
+
+/* source "white leftAlign": white text; "black leftAlign" (left-cta, dark-text): black text */
+.hero-banner.left-cta {
+  min-height: 401px;
+  margin-bottom: 20px;
+}
+
+.hero-banner.left-cta .hero-banner-inner {
+  padding: 0 49px 0 15px;
+  text-align: left;
+}
+
+.hero-banner.left-cta .hero-banner-content {
+  color: var(--hero-banner-overlay-color, #fff);
+}
+
+.hero-banner.left-cta .hero-banner-content :is(h1, h2, h3, h4, h5, h6) {
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 32px;
+  line-height: 32px;
+  letter-spacing: -0.8px;
+}
+
+.hero-banner.left-cta .hero-banner-content p.hero-banner-eyebrow {
+  margin-bottom: 30px;
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 24px;
+  line-height: 28.8px;
+  letter-spacing: -0.6px;
+}
+
+/* the source drops the description paragraph on small screens */
+.hero-banner.left-cta .hero-banner-content p:not(.hero-banner-eyebrow, .hero-banner-actions p) {
+  display: none;
+}
+
+.hero-banner.left-cta .hero-banner-actions {
+  justify-content: flex-start;
+}
+
+/* CTA on the image: translucent white with white text */
+main .hero-banner.left-cta .hero-banner-actions a:any-link,
+main .hero-banner.left-cta .hero-banner-actions a.button:any-link {
+  border-color: rgb(231 231 231);
+  background-color: rgb(255 255 255 / 20%);
+  color: #fff;
+}
+
+/* gray CTA with dark text (left-cta + dark-text, left-light) */
+main .hero-banner.left-cta.dark-text .hero-banner-actions a:any-link,
+main .hero-banner.left-cta.dark-text .hero-banner-actions a.button:any-link {
+  border-color: rgb(97 99 101);
+  background-color: rgb(97 99 101 / 70%);
+  color: rgb(0 0 0);
+}
+
+/* ---------- title banner: h1 over the image at every width (source story banner small) ---------- */
+.hero-banner:not(.left-cta, .left-light, .text-box, .text-box-left, .video, .no-image, .no-content):has(.hero-banner-content h1) {
+  display: grid;
+  grid-template: auto / 100%;
+  min-height: 40vw;
+  margin-bottom: 30px;
+}
+
+.hero-banner:not(.left-cta, .left-light, .text-box, .text-box-left, .video, .no-image, .no-content):has(.hero-banner-content h1) > * {
+  grid-area: 1 / 1;
+}
+
+.hero-banner:not(.left-cta, .left-light, .text-box, .text-box-left, .video, .no-image, .no-content):has(.hero-banner-content h1) .hero-banner-media {
+  position: relative;
+  z-index: -1;
+}
+
+.hero-banner:not(.left-cta, .left-light, .text-box, .text-box-left, .video, .no-image, .no-content):has(.hero-banner-content h1) .hero-banner-media :is(picture, img) {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* the source left-aligns title text on small screens, even for centred banners */
+.hero-banner:not(.left-cta, .left-light, .text-box, .text-box-left, .video, .no-image, .no-content):has(.hero-banner-content h1) .hero-banner-inner {
+  align-self: center;
+  padding: 0 15px;
+  text-align: left;
+}
+
+.hero-banner:not(.left-cta, .left-light, .text-box, .text-box-left, .video, .no-image, .no-content):has(.hero-banner-content h1) .hero-banner-content {
+  color: var(--hero-banner-overlay-color, #fff);
+}
+
+.hero-banner:not(.left-cta, .left-light, .text-box, .text-box-left, .video, .no-image, .no-content) .hero-banner-content h1 {
+  margin: 10px 0;
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 32px;
+  line-height: 38.4px;
+  letter-spacing: -1px;
+  text-shadow: 0 0 10px rgb(0 0 0 / 15%);
+}
+
+/* ---------- dark: dark fallback surface ---------- */
+.hero-banner.dark {
+  background-color: #000;
+}
+
+/* ---------- video: full-bleed background video, content bottom-left ---------- */
+.hero-banner.video {
+  min-height: 60vh;
+  margin-bottom: 0;
+  background-color: #000;
+  color: #fff;
+}
+
+.hero-banner.video .hero-banner-inner {
+  align-self: end;
+  padding: 40px 24px;
+  text-align: left;
+}
+
+.hero-banner.video .hero-banner-content {
+  color: #fff;
+}
+
+.hero-banner.video .hero-banner-actions {
+  justify-content: flex-start;
+}
+
+.hero-banner.video .hero-banner-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0%) 40%, rgb(0 0 0 / 60%) 100%);
+  pointer-events: none;
+}
+
+.hero-banner .hero-banner-video-toggle {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid currentcolor;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.hero-banner .hero-banner-video-toggle::before,
+.hero-banner .hero-banner-video-toggle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 10px;
+  background: currentcolor;
+  transform: translateY(-50%);
+}
+
+.hero-banner .hero-banner-video-toggle::before {
+  left: calc(50% - 4px);
+}
+
+.hero-banner .hero-banner-video-toggle::after {
+  left: calc(50% + 1px);
+}
+
+.hero-banner .hero-banner-video-toggle.is-paused::before {
+  left: calc(50% - 3px);
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 10px solid currentcolor;
+  background: none;
+}
+
+.hero-banner .hero-banner-video-toggle.is-paused::after {
+  display: none;
+}
+
+/* ---------- desktop: content overlaid on the image, left-aligned ---------- */
+@media (width >= 900px) {
+  .hero-banner:not(.no-image, .no-content) {
+    display: grid;
+    grid-template: auto / 100%;
+  }
+
+  .hero-banner:not(.no-image, .no-content) > * {
+    grid-area: 1 / 1;
+  }
+
+  .hero-banner .hero-banner-media {
+    position: relative;
+    z-index: -1;
+  }
+
+  .hero-banner:not(.no-content) .hero-banner-media :is(picture, img, video) {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* default (no option) and text-box: centred; left options: left-aligned */
+  .hero-banner .hero-banner-inner,
+  .hero-banner.left-cta .hero-banner-inner {
+    align-self: center;
+    max-width: 1170px;
+    padding: 0 15px;
+    text-align: center;
+  }
+
+  .hero-banner:is(.left, .left-cta, .left-light, .text-box-left) .hero-banner-inner {
+    text-align: left;
+  }
+
+  .hero-banner:not(.no-image) .hero-banner-content {
+    color: var(--hero-banner-overlay-color, #fff);
+  }
+
+  /* default / left / left-light: text straight on the photo, 70% column (source banner--short) */
+  .hero-banner .hero-banner-content {
+    max-width: 819px;
+    margin: 0 auto;
+    padding-right: 20px;
+  }
+
+  .hero-banner:is(.left, .left-cta, .left-light, .text-box-left) .hero-banner-content {
+    margin-left: 0;
+  }
+
+  .hero-banner:is(.text-box, .text-box-left) .hero-banner-content {
+    max-width: 468px;
+  }
+
+  .hero-banner .hero-banner-actions {
+    justify-content: center;
+  }
+
+  .hero-banner:is(.left, .left-cta, .left-light, .text-box-left, .video) .hero-banner-actions {
+    justify-content: flex-start;
+  }
+
+  /* title banner: 45px h1, full container width, 22.22% tall */
+  .hero-banner:not(.left-cta, .left-light, .text-box, .text-box-left, .video, .no-image, .no-content):has(.hero-banner-content h1) {
+    min-height: 22.22vw;
+  }
+
+  .hero-banner:not(.left-cta, .left-light, .text-box, .text-box-left, .video, .no-image, .no-content):has(.hero-banner-content h1) .hero-banner-inner {
+    max-width: 1170px;
+    padding: 0 15px;
+    text-align: center;
+  }
+
+  .hero-banner.left:not(.no-image, .no-content):has(.hero-banner-content h1) .hero-banner-inner {
+    text-align: left;
+  }
+
+  .hero-banner:not(.left-cta, .left-light, .text-box, .text-box-left, .video, .no-image, .no-content):has(.hero-banner-content h1) .hero-banner-content {
+    max-width: none;
+    padding: 0;
+  }
+
+  .hero-banner .hero-banner-content :is(h1, h2, h3, h4, h5, h6) {
+    margin: 0 0 20px;
+    font-size: 36px;
+    line-height: 41.4px;
+  }
+
+  .hero-banner:not(.left-cta, .left-light, .text-box, .text-box-left, .video, .no-image, .no-content) .hero-banner-content h1 {
+    margin: 10px 0;
+    font-size: 45px;
+    line-height: 54px;
+  }
+
+  .hero-banner .hero-banner-content p {
+    margin: 0 0 20px;
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  /* CTA: translucent white on the photo */
+  main .hero-banner .hero-banner-actions a:any-link,
+  main .hero-banner .hero-banner-actions a.button:any-link {
+    border-color: rgb(231 231 231);
+    background-color: rgb(255 255 255 / 20%);
+    color: #fff;
+  }
+
+  main .hero-banner .hero-banner-actions a:hover {
+    background-color: rgb(255 255 255 / 30%);
+  }
+
+  /* text-box / text-box-left: white text on a translucent dark panel */
+  .hero-banner.text-box .hero-banner-content,
+  .hero-banner.text-box-left .hero-banner-content {
+    padding: 30px;
+    background-color: rgb(0 0 0 / 50%);
+  }
+
+  /* left-light (source text--dark, background--none): dark text straight on the photo */
+  .hero-banner.left-light:not(.no-image) .hero-banner-content {
+    color: rgb(0 0 0);
+  }
+
+  main .hero-banner.left-light .hero-banner-actions a:any-link,
+  main .hero-banner.left-light .hero-banner-actions a.button:any-link {
+    border-color: rgb(97 99 101);
+    background-color: rgb(97 99 101 / 70%);
+    color: rgb(0 0 0);
+  }
+
+  /* left-cta: wide eyebrow, 555px title/copy column */
+  .hero-banner.left-cta {
+    min-height: 0;
+    margin-bottom: 50px;
+  }
+
+  .hero-banner.left-cta .hero-banner-content {
+    max-width: none;
+    padding: 0 15px;
+  }
+
+  .hero-banner.left-cta .hero-banner-content :is(h1, h2, h3, h4, h5, h6) {
+    max-width: 555px;
+    margin-bottom: 15px;
+    font-size: 45px;
+    line-height: 45px;
+    letter-spacing: -1.125px;
+  }
+
+  .hero-banner.left-cta .hero-banner-content p {
+    max-width: 555px;
+    margin-bottom: 25px;
+    font-family: theSansNormal, Arial, Helvetica, sans-serif;
+    font-size: 21px;
+    line-height: 24px;
+    letter-spacing: -0.21px;
+  }
+
+  .hero-banner.left-cta .hero-banner-content p:not(.hero-banner-eyebrow, .hero-banner-actions p) {
+    display: block;
+  }
+
+  .hero-banner.left-cta .hero-banner-content p.hero-banner-eyebrow {
+    max-width: none;
+    margin-bottom: 30px;
+    font-family: theSansBold, Arial, Helvetica, sans-serif;
+    font-size: 30px;
+    line-height: 36px;
+    letter-spacing: -0.75px;
+  }
+
+  .hero-banner .hero-banner-content .hero-banner-actions p,
+  .hero-banner.left-cta .hero-banner-content .hero-banner-actions p {
+    margin: 0;
+  }
+
+  main .hero-banner.left-cta.dark-text .hero-banner-actions a:any-link,
+  main .hero-banner.left-cta.dark-text .hero-banner-actions a.button:any-link,
+  main .hero-banner.dark-text:not(.no-image) .hero-banner-actions a:any-link {
+    border-color: rgb(97 99 101);
+    background-color: rgb(97 99 101 / 70%);
+    color: rgb(0 0 0);
+  }
+
+  main .hero-banner.dark-text .hero-banner-actions a:hover,
+  main .hero-banner.left-light .hero-banner-actions a:hover {
+    background-color: rgb(97 99 101 / 70%);
+  }
+
+  .hero-banner.video .hero-banner-inner {
+    align-self: end;
+    max-width: 1200px;
+    padding: 40px 32px 80px;
+  }
+
+  .hero-banner.video .hero-banner-content {
+    max-width: none;
+  }
+}

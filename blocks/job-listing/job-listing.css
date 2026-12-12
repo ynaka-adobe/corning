@@ -1,0 +1,320 @@
+/* job-listing: structural styles only; brand styling is applied in the design pass */
+.job-listing .job-listing-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.job-listing .job-listing-item[hidden] {
+  display: none;
+}
+
+.job-listing .job-listing-card {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "title save"
+    "meta meta"
+    "desc desc"
+    "cta cta";
+  gap: 12px 16px;
+  height: 100%;
+  padding: 32px;
+  border: 1px solid currentcolor;
+}
+
+.job-listing .job-listing-title {
+  grid-area: title;
+  margin: 0;
+}
+
+.job-listing .job-listing-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.job-listing .job-listing-title a:hover {
+  text-decoration: underline;
+}
+
+.job-listing .job-listing-meta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.job-listing .job-listing-description {
+  grid-area: desc;
+}
+
+.job-listing .job-listing-description > :first-child {
+  margin-top: 0;
+}
+
+.job-listing .job-listing-description > :last-child {
+  margin-bottom: 0;
+}
+
+/* actions wrapper is flattened so the CTA and save button sit in their own grid areas */
+.job-listing .job-listing-actions {
+  display: contents;
+}
+
+.job-listing .job-listing-actions .button {
+  grid-area: cta;
+  place-self: end start;
+  margin: 0;
+}
+
+.job-listing .job-listing-save {
+  grid-area: save;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.job-listing .job-listing-save[aria-pressed="true"] svg path {
+  fill: currentcolor;
+}
+
+.job-listing .job-listing-empty {
+  margin: 24px 0 0;
+}
+
+@media (width >= 600px) {
+  .job-listing .job-listing-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 900px) {
+  .job-listing .job-listing-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* light: single-column list rows with the CTA and save button on the right */
+.job-listing.light .job-listing-list {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.job-listing.light .job-listing-card {
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "title title"
+    "meta meta"
+    "desc desc"
+    "cta save";
+  gap: 8px 16px;
+  padding: 24px 32px;
+  border: 0;
+  border-bottom: 1px solid currentcolor;
+}
+
+.job-listing.light .job-listing-meta-item + .job-listing-meta-item::before {
+  content: "\2022";
+  margin-inline-end: 8px;
+}
+
+.job-listing.light .job-listing-save {
+  align-self: center;
+}
+
+@media (width >= 900px) {
+  .job-listing.light .job-listing-card {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas:
+      "title cta save"
+      "meta cta save"
+      "desc cta save";
+    gap: 8px 24px;
+  }
+
+  .job-listing.light .job-listing-actions .button {
+    align-self: center;
+  }
+}
+
+/* default look: 3-up bordered job cards (source: careers "Be the First to Apply") */
+.job-listing:not(.light) {
+  color: rgb(33 37 41);
+}
+
+.job-listing:not(.light) .job-listing-list {
+  gap: 16px;
+}
+
+.job-listing:not(.light) .job-listing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 16px;
+  border: 1px solid rgb(189 189 189);
+  background-color: rgb(255 255 255);
+}
+
+.job-listing:not(.light) .job-listing-title {
+  margin: 0 40px 0 0;
+  font-family: "Nouvelle Grotesk", var(--heading-font-family);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 22.5px;
+  letter-spacing: -0.18px;
+  color: rgb(57 57 57);
+}
+
+.job-listing:not(.light) .job-listing-title a:any-link {
+  display: flow-root;
+  color: rgb(57 57 57);
+  text-decoration: none;
+}
+
+.job-listing:not(.light) .job-listing-title a:hover {
+  color: rgb(26 69 215);
+  text-decoration: none;
+}
+
+.job-listing:not(.light) .job-listing-title a:focus-visible {
+  outline: 2px solid rgb(0 0 0);
+}
+
+.job-listing:not(.light) .job-listing-meta {
+  gap: 0 16px;
+  margin-top: 16px;
+  font-family: Roboto, roboto-fallback, var(--body-font-family);
+  font-size: 14px;
+  line-height: 17.5px;
+  color: rgb(119 119 119);
+}
+
+.job-listing:not(.light) .job-listing-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-top: 8px;
+}
+
+/* decorative folder icon before each detail, as on the source */
+.job-listing:not(.light) .job-listing-meta .job-listing-meta-item::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.75 6.25c0-.83.67-1.5 1.5-1.5h4.6l2 2h7.4c.83 0 1.5.67 1.5 1.5v1.5H6.6l-2.35 9.5h-.01c-.83 0-1.5-.67-1.5-1.5zm3.85 4h15.4l-2.3 8.5H4.25z' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.job-listing:not(.light) .job-listing-description {
+  margin: 16px 0;
+  font-family: Roboto, roboto-fallback, var(--body-font-family);
+  font-size: 14px;
+  line-height: 21px;
+  color: rgb(57 57 57);
+}
+
+main .job-listing:not(.light) .job-listing-actions a.button:any-link {
+  align-self: flex-start;
+  height: 44px;
+  margin-top: auto;
+  padding: 0 24px;
+  border: 0 solid transparent;
+  border-radius: 30px;
+  background-color: rgb(26 69 215);
+  color: rgb(255 255 255);
+  font-family: Roboto, roboto-fallback, var(--body-font-family);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 22.5px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+main .job-listing:not(.light) .job-listing-actions a.button:hover {
+  border-color: rgb(255 255 255);
+  background-color: rgb(14 47 149);
+  color: rgb(255 255 255);
+}
+
+main .job-listing:not(.light) .job-listing-actions a.button:focus-visible {
+  border-color: rgb(26 69 215);
+  outline: 2px solid rgb(0 0 0);
+}
+
+.job-listing:not(.light) .job-listing-save {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 32px;
+  padding: 0 2px;
+  border: 0 solid transparent;
+  border-radius: 2px;
+  color: rgb(26 69 215);
+  transition: all 0.15s ease;
+}
+
+.job-listing:not(.light) .job-listing-save svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.job-listing:not(.light) .job-listing-save:hover {
+  border-color: rgb(24 98 198);
+  color: rgb(24 98 198);
+  text-decoration: underline;
+}
+
+.job-listing:not(.light) .job-listing-save:focus-visible {
+  border-color: rgb(26 69 215);
+  outline: 2px solid rgb(0 0 0);
+}
+
+@media (width >= 900px) {
+  .job-listing:not(.light) .job-listing-list {
+    gap: 32px;
+  }
+
+  .job-listing:not(.light) .job-listing-card {
+    padding: 32px;
+  }
+
+  .job-listing:not(.light) .job-listing-title {
+    font-size: 22px;
+    line-height: 27.5px;
+    letter-spacing: -0.24px;
+  }
+
+  .job-listing:not(.light) .job-listing-meta {
+    margin-top: 8px;
+  }
+
+  .job-listing:not(.light) .job-listing-meta .job-listing-meta-item::before {
+    width: 20px;
+    height: 20px;
+  }
+
+  .job-listing:not(.light) .job-listing-save {
+    top: 32px;
+    right: 32px;
+  }
+}

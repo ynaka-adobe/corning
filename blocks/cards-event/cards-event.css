@@ -1,0 +1,156 @@
+/* cards-event: source event tiles (desktop 1440); matches columns-promo.shadow-blue */
+
+/* ---------- base (mobile): date banner beside the text ---------- */
+.cards-event {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: rgb(30 30 30);
+}
+
+.cards-event .cards-event-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-event .cards-event-card {
+  display: flex;
+  min-width: 0;
+  background-color: rgb(251 251 251);
+  box-shadow: 0 0 6px rgb(0 0 0 / 25%);
+}
+
+.cards-event .cards-event-card-date {
+  flex: none;
+  box-sizing: border-box;
+  width: 120px;
+  padding: 15px;
+  background: linear-gradient(180deg, rgb(0 82 147), rgb(0 66 118));
+  color: rgb(255 255 255);
+}
+
+.cards-event .cards-event-card-date h1,
+.cards-event .cards-event-card-date h2,
+.cards-event .cards-event-card-date h3,
+.cards-event .cards-event-card-date h4 {
+  margin: 0 0 10px;
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 36px;
+  text-transform: uppercase;
+  color: rgb(255 255 255);
+}
+
+.cards-event .cards-event-card-date p {
+  margin: 0;
+  overflow: hidden;
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 12px;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgb(255 255 255);
+}
+
+.cards-event .cards-event-card-body {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+}
+
+.cards-event .cards-event-card-body h2,
+.cards-event .cards-event-card-body h3,
+.cards-event .cards-event-card-body h4 {
+  margin: 0 0 15px;
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 24px;
+  color: rgb(30 30 30);
+}
+
+.cards-event .cards-event-card-body a:any-link {
+  color: rgb(30 30 30);
+  text-decoration: none;
+}
+
+.cards-event .cards-event-card-body p {
+  margin: 0;
+}
+
+/* Learn More: plain blue text link with a trailing chevron */
+main .cards-event .cards-event-card-body a.button:any-link,
+main .cards-event .cards-event-card-cta a:any-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 19.2px;
+  color: rgb(0 82 147);
+  text-decoration: none;
+  white-space: normal;
+}
+
+main .cards-event .cards-event-card-body a.button:any-link::after,
+main .cards-event .cards-event-card-cta a:any-link::after {
+  content: '>';
+  margin-left: 0.45em;
+}
+
+main .cards-event .cards-event-card-body a.button:any-link:hover,
+main .cards-event .cards-event-card-cta a:any-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- tablet: banner above the text, two per row ---------- */
+@media (width >= 600px) {
+  .cards-event .cards-event-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  .cards-event .cards-event-card {
+    flex-direction: column;
+    background-color: rgb(255 255 255);
+  }
+
+  .cards-event .cards-event-card-date {
+    width: auto;
+    padding: 26px 23px 40px;
+  }
+
+  .cards-event .cards-event-card-date p {
+    white-space: normal;
+  }
+
+  .cards-event .cards-event-card-body {
+    padding: 23px;
+  }
+}
+
+/* ---------- desktop: four tile slots per row ---------- */
+@media (width >= 900px) {
+  .cards-event .cards-event-list {
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0 16px;
+  }
+
+  .cards-event .cards-event-card-body h2,
+  .cards-event .cards-event-card-body h3,
+  .cards-event .cards-event-card-body h4 {
+    font-size: 21px;
+    line-height: 25.2px;
+  }
+}

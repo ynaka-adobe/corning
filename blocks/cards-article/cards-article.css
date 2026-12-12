@@ -1,0 +1,174 @@
+.cards-article > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px 32px;
+}
+
+.cards-article .cards-article-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.cards-article .cards-article-card-image {
+  line-height: 0;
+}
+
+.cards-article .cards-article-card-image img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.cards-article .cards-article-card-body {
+  padding-top: 24px;
+}
+
+.cards-article .cards-article-card-body > :first-child {
+  margin-top: 0;
+}
+
+.cards-article .cards-article-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cards-article .cards-article-card-title a:hover {
+  text-decoration: underline;
+}
+
+.cards-article .cards-article-card-eyebrow {
+  margin: 0 0 8px;
+}
+
+/* dark: inverse colors */
+.cards-article.dark {
+  padding: 48px 0;
+  background-color: #000;
+  color: #fff;
+}
+
+.cards-article.dark .cards-article-card-body a {
+  color: inherit;
+}
+
+/* alt: featured article beside a two-column list, category tag and date */
+.cards-article.alt {
+  color: rgb(27 29 34);
+}
+
+.cards-article.alt > ul {
+  gap: 0;
+}
+
+.cards-article.alt .cards-article-card {
+  position: relative;
+  margin-bottom: 56px;
+}
+
+.cards-article.alt .cards-article-card:first-child {
+  margin-bottom: 72px;
+}
+
+.cards-article.alt .cards-article-card-body {
+  padding-bottom: 32px;
+}
+
+.cards-article.alt .cards-article-card-eyebrow {
+  width: fit-content;
+  margin: 20px 0 18px;
+  padding: 6px;
+  background-color: rgb(243 243 243);
+  color: rgb(26 69 215);
+  font-family: "Nouvelle Grotesk Normal", var(--body-font-family);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.cards-article.alt .cards-article-card-title {
+  margin: 0 0 15px;
+  color: rgb(0 0 0);
+  font-family: "Nouvelle Grotesk Bold", var(--heading-font-family);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 29.3333px;
+  letter-spacing: -0.11px;
+}
+
+/* whole card is clickable, like the source's overlay link */
+.cards-article.alt .cards-article-card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.cards-article.alt .cards-article-card-title a:focus-visible {
+  outline: 1px dotted rgb(67 184 250);
+}
+
+.cards-article.alt .cards-article-card:hover .cards-article-card-title a {
+  text-decoration: underline;
+}
+
+.cards-article.alt .cards-article-card-meta {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  color: rgb(158 159 165);
+  font-family: "Nouvelle Grotesk Normal", var(--body-font-family);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 12px;
+}
+
+@media (width >= 600px) {
+  .cards-article > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards-article.alt > ul {
+    column-gap: 40px;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-article > ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cards-article.dark > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* alt: sticky featured card left, divider, two-column list right */
+  .cards-article.alt > ul {
+    grid-template-columns:
+      minmax(0, 1fr) 40px minmax(0, 1fr)
+      48px minmax(0, 1fr) 40px minmax(0, 1fr);
+    gap: 0;
+    background: linear-gradient(rgb(224 225 231), rgb(224 225 231)) center / 1px 100% no-repeat;
+  }
+
+  .cards-article.alt .cards-article-card:nth-child(even) {
+    grid-column: 5;
+  }
+
+  .cards-article.alt .cards-article-card:nth-child(odd) {
+    grid-column: 7;
+  }
+
+  .cards-article.alt .cards-article-card:first-child {
+    grid-column: 1 / 4;
+    grid-row: 1 / span 100;
+    align-self: start;
+    position: sticky;
+    top: var(--nav-height, 0);
+    margin-top: 64px;
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "variantName": "embed-video",
+  "baseBlock": "embed",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "video"
+  },
+  "contentPattern": {
+    "structure": "one row per video. Each row: optional heading/intro text, then the video link (YouTube, Vimeo or .mp4 URL), then optional caption text; an optional image in the row becomes a click-to-play poster",
+    "rows": "repeating (1..n)",
+    "cells": [
+      "[optional heading/text]",
+      "video URL link",
+      "[optional caption text]",
+      "[optional poster image]"
+    ]
+  },
+  "options": [
+    {
+      "class": "side-by-side",
+      "label": "Side By Side"
+    },
+    {
+      "class": "dark",
+      "label": "Dark"
+    },
+    {
+      "class": "side-by-side-2",
+      "label": "Side By Side 2"
+    },
+    {
+      "class": "dark-2",
+      "label": "Dark 2"
+    }
+  ],
+  "memberVariantIds": [
+    "v_0af3ae9783d9",
+    "v_d0b688a3a55d-1",
+    "v_24bc6b071ace-3",
+    "v_19fe51ff5255-3",
+    "v_324d04cbd0b7"
+  ],
+  "usage": "Embedded YouTube/Vimeo/hosted videos in news releases, industry and careers pages, alone, two side by side with headings, or stacked with captions.",
+  "reuseGuidance": "Use for any embedded third-party or hosted video. Use side-by-side / side-by-side-2 for two videos per row, dark for stacked captioned videos, dark-2 for a video on a dark band. Use video-native for a single self-hosted file with native controls."
+}

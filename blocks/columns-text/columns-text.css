@@ -1,0 +1,224 @@
+/* columns-text: structural layout only; brand styling comes from the design pass */
+
+.columns-text > .columns-text-row {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.columns-text > .columns-text-row + .columns-text-row {
+  margin-top: 24px;
+}
+
+.columns-text > .columns-text-row > .columns-text-col {
+  min-width: 0;
+}
+
+.columns-text > .columns-text-row > .columns-text-empty {
+  display: none;
+}
+
+.columns-text img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.columns-text .columns-text-col > :first-child {
+  margin-top: 0;
+}
+
+/* icons: 90px icon beside its text, cells stacked in one column */
+.columns-text.icons .columns-text-icon {
+  float: left;
+  width: 90px;
+  height: 90px;
+  margin: 0 15px 0 0;
+}
+
+.columns-text.icons .columns-text-icon img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* grey: image + caption link grids, images keep intrinsic size */
+.columns-text.grey .columns-text-col img {
+  width: auto;
+}
+
+@media (width >= 600px) {
+  .columns-text.columns-text-4-cols > .columns-text-row,
+  .columns-text.columns-text-5-cols > .columns-text-row,
+  .columns-text.columns-text-6-cols > .columns-text-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 900px) {
+  .columns-text > .columns-text-row,
+  .columns-text.columns-text-4-cols > .columns-text-row,
+  .columns-text.columns-text-5-cols > .columns-text-row,
+  .columns-text.columns-text-6-cols > .columns-text-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .columns-text > .columns-text-row > .columns-text-col {
+    flex: 1;
+  }
+
+  .columns-text > .columns-text-row > .columns-text-empty {
+    display: block;
+  }
+
+  /* light: short action column beside a wider text column */
+  .columns-text.light.columns-text-2-cols > .columns-text-row > .columns-text-col:first-child {
+    flex: 0 0 30%;
+  }
+}
+
+/* default look: document link columns with a bottom rule */
+.columns-text:not(.icons, .light, .grey) {
+  color: rgb(30 30 30);
+}
+
+.columns-text:not(.icons, .light, .grey) > .columns-text-row {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: flex-start;
+  gap: 0 1.333%;
+  margin-top: 0;
+}
+
+.columns-text:not(.icons, .light, .grey) > .columns-text-row > .columns-text-col {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  min-height: 1px;
+  padding: 10px 15px;
+  border-bottom: 1px solid #ccc;
+}
+
+.columns-text:not(.icons, .light, .grey) .columns-text-col :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  padding-left: 12px;
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: rgb(30 30 30);
+}
+
+.columns-text:not(.icons, .light, .grey) .columns-text-col p {
+  margin: 0;
+  padding-left: 12px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: rgb(30 30 30);
+}
+
+/* document icon before a linked heading */
+.columns-text:not(.icons, .light, .grey) .columns-text-col:has(h3 a)::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 5px;
+  width: 12px;
+  height: 14px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath fill-rule='evenodd' d='M0 0h8l4 4v10H0zM1 1v12h10V5H7V1zm7 .4V4h2.6zM2.5 10.5c1.5-.7 3-2.2 3.6-4.7.2-.9-.9-1-.9 0 .3 2 2 3.8 4.3 4.3.8.2.7-.8 0-.8-2.4.1-4.9.7-6.6 1.9-.6.4-.9-.3-.4-.7z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.columns-text:not(.icons, .light, .grey) a:any-link {
+  color: rgb(0 82 147);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.columns-text:not(.icons, .light, .grey) a:any-link:hover {
+  color: rgb(76 134 179);
+  text-decoration: none;
+}
+
+.columns-text:not(.icons, .light, .grey) a:any-link:focus {
+  color: rgb(42 100 150);
+}
+
+@media (width >= 480px) {
+  .columns-text:not(.icons, .light, .grey) > .columns-text-row > .columns-text-col {
+    flex-basis: 48%;
+  }
+
+  .columns-text:not(.icons, .light, .grey) .columns-text-col :is(h1, h2, h3, h4, h5, h6) {
+    font-size: 20px;
+  }
+}
+
+@media (width >= 768px) {
+  .columns-text:not(.icons, .light, .grey) {
+    margin: 0 -15px;
+  }
+
+  .columns-text:not(.icons, .light, .grey) > .columns-text-row > .columns-text-col {
+    flex-basis: 48.5%;
+  }
+
+  .columns-text:not(.icons, .light, .grey) .columns-text-col :is(h1, h2, h3, h4, h5, h6) {
+    font-size: 21px;
+  }
+}
+
+@media (width >= 1024px) {
+  .columns-text:not(.icons, .light, .grey) > .columns-text-row > .columns-text-col {
+    flex-basis: 32%;
+  }
+}
+
+/* icons look */
+.columns-text.icons {
+  color: rgb(30 30 30);
+}
+
+.columns-text.icons > .columns-text-row,
+.columns-text.icons.columns-text-4-cols > .columns-text-row,
+.columns-text.icons.columns-text-5-cols > .columns-text-row,
+.columns-text.icons.columns-text-6-cols > .columns-text-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+}
+
+.columns-text.icons > .columns-text-row + .columns-text-row {
+  margin-top: 30px;
+}
+
+.columns-text.icons > .columns-text-row > .columns-text-col {
+  display: flow-root;
+}
+
+.columns-text.icons .columns-text-col :is(h1, h2, h3, h4, h5, h6) {
+  overflow: hidden;
+  margin: 0 0 6px;
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: rgb(30 30 30);
+}
+
+.columns-text.icons .columns-text-col :is(p, ul, ol):not(.columns-text-icon) {
+  overflow: hidden;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: rgb(30 30 30);
+}
+
+.columns-text.icons .columns-text-col strong {
+  font-weight: 700;
+}

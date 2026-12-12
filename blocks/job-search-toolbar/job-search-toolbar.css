@@ -1,0 +1,65 @@
+/* job-search-toolbar: results summary + sort select (source: careers/locations results header) */
+.job-search-toolbar {
+  font-family: Roboto, roboto-fallback, var(--body-font-family);
+}
+
+.job-search-toolbar .job-search-toolbar-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.job-search-toolbar .job-search-toolbar-summary {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  color: rgb(102 102 102);
+}
+
+.job-search-toolbar .job-search-toolbar-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.job-search-toolbar select {
+  box-sizing: border-box;
+  height: 48px;
+  margin: 0;
+  padding: 0 20px 0 16px;
+  border: 1px solid rgb(189 189 189);
+  border-radius: 0;
+  background: rgb(255 255 255) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m1 3.5 5 5 5-5' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E") right 2px center / 12px 12px no-repeat;
+  font-family: Roboto, roboto-fallback, var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: rgb(0 0 0);
+  appearance: none;
+  cursor: pointer;
+}
+
+.job-search-toolbar select:focus-visible {
+  outline: 2px solid rgb(0 0 0);
+  outline-offset: 2px;
+}
+
+.job-search-toolbar .job-search-toolbar-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (width >= 600px) {
+  .job-search-toolbar .job-search-toolbar-inner {
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+  }
+}

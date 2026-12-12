@@ -1,0 +1,77 @@
+{
+  "variantName": "hero-banner",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "image + heading"
+  },
+  "contentPattern": {
+    "structure": "Row 1 (optional): background media - an image, or a link to an .mp4/.webm video (video option, image becomes poster). Row 2: content - optional eyebrow paragraph, heading, optional text, optional CTA link(s). Image and content may also share a single cell.",
+    "rows": [
+      {
+        "name": "media",
+        "cells": [
+          "picture | video link"
+        ],
+        "optional": true
+      },
+      {
+        "name": "content",
+        "cells": [
+          "eyebrow? + heading + text? + cta links?"
+        ]
+      }
+    ]
+  },
+  "options": [
+    {
+      "class": "text-box",
+      "label": "Text Box"
+    },
+    {
+      "class": "left",
+      "label": "Left"
+    },
+    {
+      "class": "left-cta",
+      "label": "Left Cta"
+    },
+    {
+      "class": "text-box-left",
+      "label": "Text Box Left"
+    },
+    {
+      "class": "dark",
+      "label": "Dark"
+    },
+    {
+      "class": "video",
+      "label": "Video"
+    },
+    {
+      "class": "left-light",
+      "label": "Left Light"
+    }
+  ],
+  "memberVariantIds": [
+    "v_a06a9b253c1d",
+    "v_e74bc0d90669",
+    "v_a06a9b253c1d-1",
+    "v_e74bc0d90669-1",
+    "v_9aa195e68f59",
+    "v_a06a9b253c1d-2",
+    "v_a06a9b253c1d-5",
+    "v_a06a9b253c1d-6",
+    "v_c2bac75ea26d",
+    "v_a06a9b253c1d-4",
+    "v_a06a9b253c1d-7",
+    "v_24bc6b071ace-2",
+    "v_272c0316ad11-1"
+  ],
+  "usage": "Page-opening banner: full-width background photo (or video) with a page title, optionally with eyebrow, intro text and CTA. Image-only banners (text baked into the image) are supported by authoring only the media row.",
+  "reuseGuidance": "Use for any top-of-page photo banner with a title. Pick text-box/text-box-left for a translucent text panel, left/left-cta for left-aligned text without panel, video for a looping background video, dark for a dark surface/image-only banner, left-light for dark text on a light surface. Do not use for career job-search heroes (use hero-job-search)."
+}

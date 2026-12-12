@@ -1,0 +1,161 @@
+/* news-list-controls: structural styles only; brand styling is applied in the design pass */
+.news-list-controls .news-list-controls-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.news-list-controls .news-list-controls-title :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+}
+
+.news-list-controls .news-list-controls-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+
+.news-list-controls .news-list-controls-field {
+  flex: 1 1 140px;
+}
+
+.news-list-controls select {
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 4px 12px;
+  font: inherit;
+  border: 1px solid currentcolor;
+  border-radius: 4px;
+  background-color: transparent;
+  color: inherit;
+}
+
+.news-list-controls .news-list-controls-field select {
+  width: 100%;
+}
+
+.news-list-controls .news-list-controls-clear {
+  flex: 1 1 140px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.news-list-controls .news-list-controls-per-page {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+.news-list-controls .news-list-controls-per-page select {
+  min-height: 0;
+  padding: 2px 4px;
+  border-radius: 0;
+}
+
+/* pagination: centred page numbers between circular prev/next arrows (source: in-the-news list) */
+.news-list-controls .news-list-controls-pagination {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 43px;
+  font-family: "Nouvelle Grotesk Normal", var(--body-font-family);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.news-list-controls .news-list-controls-pagination ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-list-controls .news-list-controls-page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 28px;
+  height: 45px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgb(0 0 0);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.news-list-controls .news-list-controls-page[aria-current="page"] {
+  color: rgb(26 69 215);
+  cursor: default;
+}
+
+.news-list-controls .news-list-controls-arrow {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgb(243 243 243);
+  color: rgb(26 69 215);
+  cursor: pointer;
+}
+
+.news-list-controls .news-list-controls-arrow::before {
+  content: "";
+  width: 16px;
+  height: 14px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath d='M1 7h13.5M8.5 1l6 6-6 6' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.news-list-controls .news-list-controls-arrow-prev::before {
+  transform: scaleX(-1);
+}
+
+/* the source keeps the disabled arrow's space so the page numbers stay centred */
+.news-list-controls .news-list-controls-arrow:disabled {
+  visibility: hidden;
+}
+
+.news-list-controls .news-list-controls-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (width >= 900px) {
+  .news-list-controls .news-list-controls-filters {
+    flex-wrap: nowrap;
+    width: auto;
+    margin-inline-start: auto;
+  }
+
+  .news-list-controls .news-list-controls-field {
+    flex: 0 0 auto;
+    min-width: 180px;
+  }
+
+  .news-list-controls .news-list-controls-clear {
+    flex: 0 0 auto;
+    min-width: 180px;
+  }
+}

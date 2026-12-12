@@ -1,0 +1,32 @@
+{
+  "variantName": "tabs-content",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "list + link"
+  },
+  "contentPattern": {
+    "structure": "one row per tab: cell 1 = tab label, cell 2 = panel content (inline text/lists/links, or a single link to a /fragments/ page whose content, including blocks, is loaded into the panel). Rows with only a label link and no panel render as a navigation tab bar linking to other pages",
+    "rows": "repeating (1..n)",
+    "cells": [
+      "tab label (text or link)",
+      "[panel content or fragment link]"
+    ]
+  },
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    }
+  ],
+  "memberVariantIds": [
+    "v_e822b9c281ec",
+    "v_38bad414457f"
+  ],
+  "usage": "Tab bars on investor relations / annual report pages (Why Invest, Governance) and the Progress Report section trail.",
+  "reuseGuidance": "Use for tabbed content panels, or for a tab-styled bar of sibling-page links. Put complex panel content (blocks) in a fragment under /fragments/ and link it in the panel cell. Use alt for the compact uppercase slash-separated trail."
+}

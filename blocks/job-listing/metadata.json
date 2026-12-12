@@ -1,0 +1,29 @@
+{
+  "variantName": "job-listing",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + link + button",
+    "purpose": "Job posting results list/grid on careers search pages"
+  },
+  "contentPattern": {
+    "structure": "one row per job: Title (heading or link to the job) | Details (list: location, category, job id) | Description | CTA link (e.g. Apply Now). Details/description optional; a link-only last cell is the CTA"
+  },
+  "options": [
+    {
+      "class": "light",
+      "label": "Light"
+    }
+  ],
+  "memberVariantIds": [
+    "v_e78f24c942b0",
+    "v_2d8226ae68fa",
+    "v_fd7fd07e6721"
+  ],
+  "usage": "Careers search results. Default: 3-up card grid with save star top-right; light: single-column rows with inline bullet-separated details and CTA + save star on the right.",
+  "reuseGuidance": "Pairs with job-search-filters (listens to job-search:filter and hides non-matching jobs) and job-search-toolbar. Save state is stored in localStorage only."
+}

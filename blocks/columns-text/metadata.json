@@ -1,0 +1,68 @@
+{
+  "variantName": "columns-text",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + list",
+    "purpose": "Multi-column text layout (2-4+ columns) of headings, paragraphs, lists and links, optionally topped by icons"
+  },
+  "contentPattern": {
+    "structure": "One or more rows; each row has N cells (one per column). Each cell holds a heading, paragraphs, lists and links; with the icons option the first picture in a cell is shown as a centered icon above its heading",
+    "rows": "one row per column set",
+    "cells": "N (one per column)"
+  },
+  "options": [
+    {
+      "class": "icons",
+      "label": "Icons"
+    },
+    {
+      "class": "light",
+      "label": "Light"
+    },
+    {
+      "class": "grey",
+      "label": "Grey"
+    }
+  ],
+  "memberVariantIds": [
+    "v_2250fd6e471c",
+    "v_3a4edd2b433c",
+    "v_cd76d93c8b4d",
+    "v_0af3ae9783d9-24",
+    "v_3e27defd060f"
+  ],
+  "usage": "Mission/vision/strategy text columns, icon-led pillar lists, region/country link directories, contact address grids, a CTA button beside explanatory text.",
+  "reuseGuidance": "Use when columns are mostly text. For media beside text use columns-media.",
+  "memberDescriptions": [
+    {
+      "variantId": "v_2250fd6e471c",
+      "option": null,
+      "description": "heading + text + list"
+    },
+    {
+      "variantId": "v_3a4edd2b433c",
+      "option": "icons",
+      "description": "image + heading + list"
+    },
+    {
+      "variantId": "v_cd76d93c8b4d",
+      "option": "light",
+      "description": "heading + link"
+    },
+    {
+      "variantId": "v_0af3ae9783d9-24",
+      "option": "grey",
+      "description": "image + link + text"
+    },
+    {
+      "variantId": "v_3e27defd060f",
+      "option": null,
+      "description": "heading + link"
+    }
+  ]
+}

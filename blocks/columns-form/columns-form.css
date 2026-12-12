@@ -1,0 +1,170 @@
+/* columns-form: teaser (image, text) beside a lead-capture form (Corning Marketo layouts) */
+.columns-form {
+  color: var(--text-color);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.columns-form > .columns-form-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.columns-form > .columns-form-row > div {
+  min-width: 0;
+}
+
+.columns-form .columns-form-empty-col {
+  display: none;
+}
+
+/* image column */
+.columns-form .columns-form-img-col img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* text column */
+.columns-form .columns-form-text-col p {
+  margin: 20px 0;
+  color: var(--text-color);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* a single bare-text cell renders without a <p>: keep the source paragraph spacing */
+.columns-form .columns-form-text-col:not(:has(p, ul, ol, h1, h2, h3, h4, h5, h6, div)) {
+  padding: 20px 0;
+}
+
+/* superscripts (e.g. ®) do not stretch the line box */
+.columns-form .columns-form-text-col sup {
+  position: relative;
+  top: -0.5em;
+  font-size: 75%;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+.columns-form .columns-form-text-col img {
+  max-width: 100%;
+  height: auto;
+}
+
+.columns-form .columns-form-text-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.columns-form .columns-form-text-col li {
+  margin: 5px 0;
+}
+
+.columns-form .columns-form-text-col li:last-child {
+  margin-bottom: 0;
+}
+
+.columns-form .columns-form-text-col li::before {
+  content: "\2022";
+  display: inline-block;
+  width: 22px;
+}
+
+.columns-form .columns-form-text-col a:any-link {
+  color: rgb(0 82 147);
+  font-size: 16px;
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.columns-form .columns-form-text-col a:any-link:hover {
+  color: rgb(76 134 179);
+}
+
+.columns-form .columns-form-text-col a:any-link:focus-visible {
+  color: var(--link-color);
+}
+
+/* form column: the form block styles its fields; only the "form unavailable" notice
+   (a form fragment with no input fields) is styled here, as the source's notice panel */
+.columns-form .columns-form-form-col {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.columns-form .columns-form-form-col .form-fields:not(:has(.form-field:not(.form-field-submit))) > .form-content {
+  margin: 12px 0;
+  padding: 12px 16px;
+  border: 1px solid rgb(200 200 200);
+  background-color: rgb(245 245 245);
+  color: rgb(51 51 51);
+  font-family: theSans, Arial, Helvetica, sans-serif;
+  font-weight: 700;
+}
+
+.columns-form .columns-form-form-col .form-fields:not(:has(.form-field:not(.form-field-submit))) > .form-content p {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.columns-form .columns-form-form-col .form-fields:not(:has(.form-field:not(.form-field-submit))) > .form-field-submit {
+  display: none;
+}
+
+@media (width >= 900px) {
+  .columns-form {
+    --columns-form-gap: 30px;
+  }
+
+  .columns-form > .columns-form-row {
+    column-gap: var(--columns-form-gap);
+    align-items: start;
+  }
+
+  .columns-form .columns-form-empty-col {
+    display: block;
+  }
+
+  /* image 3/12 | text 6/12 | form 3/12 */
+  .columns-form.columns-form-3-cols > .columns-form-row {
+    grid-template-columns:
+      calc((100% + var(--columns-form-gap)) / 4 - var(--columns-form-gap))
+      minmax(0, 1fr)
+      calc((100% + var(--columns-form-gap)) / 4 - var(--columns-form-gap));
+  }
+
+  /* text 8/12 | form 4/12 */
+  .columns-form.columns-form-2-cols > .columns-form-row {
+    grid-template-columns:
+      minmax(0, 1fr)
+      calc((100% + var(--columns-form-gap)) / 3 - var(--columns-form-gap));
+  }
+
+  /* light: image 4/12 beside text and form stacked in 8/12 */
+  .columns-form.light > .columns-form-row {
+    grid-template-columns:
+      calc((100% + var(--columns-form-gap)) / 3 - var(--columns-form-gap))
+      minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .columns-form.light > .columns-form-row > div {
+    grid-column: 2;
+  }
+
+  .columns-form.light > .columns-form-row > .columns-form-img-col {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+
+  .columns-form.light > .columns-form-row > .columns-form-empty-col {
+    display: none;
+  }
+}

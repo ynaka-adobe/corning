@@ -1,0 +1,12 @@
+{
+  "type": "da",
+  "sites": {
+    "corning": {
+      "previewOrg": "ynaka-adobe",
+      "previewSite": "corning",
+      "contentHostUrl": "https://content.da.live/ynaka-adobe/corning/",
+      "botProtected": true,
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json"
+    }
+  }
+}

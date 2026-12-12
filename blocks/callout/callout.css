@@ -1,0 +1,203 @@
+/* callout: base layout */
+.callout {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  color: var(--text-color);
+}
+
+.callout .callout-media {
+  line-height: 0;
+}
+
+.callout .callout-media picture,
+.callout .callout-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.callout .callout-body {
+  padding: 20px;
+}
+
+.callout.block .callout-body > :first-child,
+.callout.block .callout-body > .prosemirror-editor:first-child :is(h2, h3, h4, h5, h6, p, ul, ol) {
+  margin-top: 0;
+}
+
+.callout.block .callout-body > :last-child,
+.callout.block .callout-body > .prosemirror-editor:last-child :is(h2, h3, h4, h5, h6, p, ul, ol) {
+  margin-bottom: 0;
+}
+
+/* default look: bordered card (story snippet); outer padding is the card gutter */
+.callout:not(.notice, .dark, .blue) {
+  padding: 0 0 20px;
+}
+
+.callout:not(.notice, .dark, .blue)::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 20px;
+  border-top: 1px solid #dcdcdc;
+  border-left: 1px solid #dcdcdc;
+  box-shadow: 2px 2px 5px rgb(0 0 0 / 10%);
+  pointer-events: none;
+}
+
+.callout:not(.notice, .dark, .blue) .callout-body {
+  padding: 16px 16px 40px;
+}
+
+/* default + blue typography */
+.callout:not(.notice, .dark) .callout-body :is(h2, h3, h4) {
+  margin: 0 0 15px;
+  font-family: theSansBold, Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 24px;
+  color: inherit;
+}
+
+.callout:not(.notice, .dark) .callout-body p {
+  margin: 0 0 15px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* notice: full-width grey strip with centred bold byline */
+main .section > .callout-wrapper:has(.callout.notice) {
+  max-width: none;
+  padding: 0;
+}
+
+.callout.notice {
+  background-color: #efefef;
+}
+
+.callout.notice .callout-body {
+  padding: 44px 15px 26px 16px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-align: center;
+}
+
+.callout.notice .callout-body :is(h2, h3, h4, h5, h6, p) {
+  margin: 0;
+  font: inherit;
+}
+
+.callout.notice .callout-body :is(strong, b) {
+  font-weight: 700;
+}
+
+.callout.notice .callout-body a:any-link {
+  color: rgb(0 82 147);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+/* blue: image on top, body on a coloured panel */
+.callout.blue {
+  overflow: hidden;
+  padding: 10px;
+  color: #fff;
+  background-color: #00539b;
+}
+
+.callout.blue .callout-body {
+  padding: 20px 0 10px;
+}
+
+.callout.blue .callout-body a:any-link {
+  color: inherit;
+}
+
+/* dark: image fills the block, body sits in a translucent dark panel */
+.callout.dark {
+  display: grid;
+  overflow: hidden;
+  color: #fff;
+}
+
+.callout.dark > div {
+  grid-area: 1 / 1;
+}
+
+.callout.dark .callout-media img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.callout.dark .callout-body {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  margin: 40px 0;
+  background-color: rgb(0 0 0 / 65%);
+}
+
+.callout.dark:not(.has-media) .callout-body {
+  margin: 0;
+}
+
+.callout.dark .callout-body a:any-link {
+  color: inherit;
+}
+
+/* default + blue heading links */
+.callout:not(.notice, .dark) .callout-body :is(h2, h3, h4) a:any-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+/* link states */
+.callout.notice .callout-body a:any-link:hover {
+  color: rgb(0 82 147);
+  text-decoration: none;
+}
+
+.callout.notice .callout-body a:any-link:focus {
+  color: var(--link-color);
+}
+
+.callout:not(.notice, .dark, .blue) .callout-body :is(h2, h3, h4) a:any-link:hover {
+  color: rgb(0 82 147);
+  text-decoration: none;
+}
+
+@media (width >= 900px) {
+  .callout:not(.notice, .dark, .blue) {
+    padding: 0 12px 0 0;
+  }
+
+  .callout:not(.notice, .dark, .blue)::before {
+    inset: 0 12px 0 0;
+  }
+
+  .callout:not(.notice, .dark, .blue) .callout-body {
+    padding: 31px 21px 40px;
+  }
+
+  .callout:not(.notice, .dark) .callout-body :is(h2, h3, h4) {
+    font-size: 21px;
+    line-height: 25.2px;
+  }
+
+  .callout.dark .callout-body {
+    width: 60%;
+    margin: 100px 0 100px 10%;
+    padding: 32px 30px;
+  }
+
+  .callout.dark:not(.has-media) .callout-body {
+    width: auto;
+    margin: 0;
+  }
+}

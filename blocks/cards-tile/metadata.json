@@ -1,0 +1,40 @@
+{
+  "variantName": "cards-tile",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "background",
+    "structure": "link + image + heading",
+    "purpose": "grid of image tiles with a heading, optional text and link overlaid on the image, linking to deeper pages"
+  },
+  "contentPattern": {
+    "structure": "one row per tile; cell 1 image (optional); cell 2 heading, optional description, optional link or button. A tile with exactly one link becomes fully clickable"
+  },
+  "options": [
+    { "class": "alt", "label": "Alt" },
+    { "class": "stats", "label": "Stats" },
+    { "class": "alt-3", "label": "Alt 3" },
+    { "class": "shadow", "label": "Shadow" },
+    { "class": "alt-5", "label": "Alt 5" }
+  ],
+  "memberVariantIds": [
+    "v_8cb01d0c5f52",
+    "v_bb3c6e78f3fa",
+    "v_bb3c6e78f3fa-1",
+    "v_10ac2e9ac6d9-1",
+    "v_b33deaec8742",
+    "v_fe862bbeb508",
+    "v_bb3c6e78f3fa-2",
+    "v_8cb01d0c5f52-1",
+    "v_aec0900a0249",
+    "v_bb3c6e78f3fa-3",
+    "v_020053494c40",
+    "v_b9580159a53c",
+    "v_bb3c6e78f3fa-4"
+  ],
+  "usage": "Rows of linked image tiles (product materials, glass types, story teasers). Columns follow the number of tiles on desktop (max 5).",
+  "reuseGuidance": "Default: image tiles with title overlaid at the bottom. alt: overlay tiles with text and a Read more link. alt-3: edge-to-edge tiles with no gap. alt-5: three wide overlay tiles. stats: icon above a stat figure, heading and text (no overlay). shadow: wide banner tiles with heading and a Download button over a background image."
+}
